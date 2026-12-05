@@ -23,8 +23,8 @@
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
+      background-color: #070B14;
+      color: #F8FAFC;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       line-height: 1.55;
     }
@@ -33,8 +33,8 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(15, 23, 42, 0.96);
-      border-bottom: 1px solid var(--border);
+      background: #0F172A;
+      border-bottom: 1px solid #243354;
       padding: 12px 16px;
     }
 
@@ -58,7 +58,7 @@
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, var(--primary), #06B6D4);
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
       color: #fff;
       padding: 6px 10px;
       border-radius: 10px;
@@ -66,57 +66,27 @@
       font-weight: 900;
     }
 
-    .nav-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    button, select, input, textarea {
-      font-family: inherit;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: 0.16s ease;
-    }
-
+    .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    button, select, input, textarea { font-family: inherit; }
+    button { border: none; border-radius: 10px; cursor: pointer; font-weight: 700; transition: 0.16s ease; }
     button:active { transform: scale(0.98); }
 
-    .nav-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 12px;
-      font-size: 0.85rem;
-    }
+    .nav-btn { background: transparent; color: #94A3B8; padding: 8px 12px; font-size: 0.85rem; }
+    .nav-btn.active, .nav-btn:hover { background: #2563EB; color: #fff; }
 
-    .nav-btn.active, .nav-btn:hover {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: #2563EB; color: #fff; padding: 10px 15px; font-size: 0.88rem; }
+    .btn-green { background: #10B981; color: #052E16; padding: 10px 15px; font-size: 0.88rem; }
+    .btn-amber { background: #F59E0B; color: #1C1917; padding: 9px 14px; font-size: 0.85rem; }
+    .btn-red { background: rgba(239, 68, 68, 0.15); border: 1px solid #EF4444; color: #FCA5A5; padding: 7px 11px; font-size: 0.8rem; }
+    .btn-secondary { background: #162038; border: 1px solid #243354; color: #F8FAFC; padding: 9px 14px; font-size: 0.85rem; }
 
-    .btn-primary { background: var(--primary); color: #fff; padding: 10px 15px; font-size: 0.88rem; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-green { background: var(--green); color: #052E16; padding: 10px 15px; font-size: 0.88rem; }
-    .btn-amber { background: var(--amber); color: #1C1917; padding: 9px 14px; font-size: 0.85rem; }
-    .btn-red { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #FCA5A5; padding: 7px 11px; font-size: 0.8rem; }
-    .btn-secondary { background: var(--sub); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; font-size: 0.85rem; }
-
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 18px 16px 48px;
-    }
-
+    main { max-width: 1040px; margin: 0 auto; padding: 18px 16px 48px; }
     .page { display: none; }
     .page.active { display: block; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #0F172A;
+      border: 1px solid #243354;
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 14px;
@@ -130,22 +100,18 @@
     }
 
     .subject-card {
-      background: var(--sub);
-      border: 1px solid var(--border);
+      background: #162038;
+      border: 1px solid #243354;
       border-radius: 16px;
       padding: 20px;
       cursor: pointer;
-      transition: 0.2s ease;
     }
 
-    .subject-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
+    .subject-card:hover { border-color: #2563EB; }
 
     .chapter-item {
-      background: var(--sub);
-      border: 1px solid var(--border);
+      background: #162038;
+      border: 1px solid #243354;
       border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 10px;
@@ -156,20 +122,8 @@
       flex-wrap: wrap;
     }
 
-    .rule-group-title {
-      margin: 16px 0 8px;
-      font-size: 1rem;
-      color: #93C5FD;
-      font-weight: 800;
-    }
-
-    .rule-card {
-      background: var(--sub);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
+    .rule-group-title { margin: 16px 0 8px; font-size: 1rem; color: #93C5FD; font-weight: 800; }
+    .rule-card { background: #162038; border: 1px solid #243354; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
 
     .formula-box {
       background: #080D18;
@@ -187,23 +141,23 @@
     .pill {
       display: inline-block;
       background: #0B1222;
-      border: 1px solid var(--border);
+      border: 1px solid #243354;
       color: #CBD5E1;
       font-size: 0.76rem;
       padding: 3px 9px;
       border-radius: 999px;
     }
 
-    .pill-green { background: rgba(16, 185, 129, 0.15); border-color: var(--green); color: #6EE7B7; }
-    .pill-red { background: rgba(239, 68, 68, 0.15); border-color: var(--red); color: #FCA5A5; }
-    .pill-amber { background: rgba(245, 158, 11, 0.15); border-color: var(--amber); color: #FCD34D; }
+    .pill-green { background: rgba(16, 185, 129, 0.15); border-color: #10B981; color: #6EE7B7; }
+    .pill-red { background: rgba(239, 68, 68, 0.15); border-color: #EF4444; color: #FCA5A5; }
+    .pill-amber { background: rgba(245, 158, 11, 0.15); border-color: #F59E0B; color: #FCD34D; }
 
     .option-btn {
       width: 100%;
       text-align: right;
-      background: var(--sub);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #162038;
+      border: 1px solid #243354;
+      color: #F8FAFC;
       padding: 12px 14px;
       border-radius: 12px;
       margin-bottom: 9px;
@@ -213,28 +167,14 @@
       gap: 10px;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: rgba(37, 99, 235, 0.12);
-    }
-
-    .option-btn.correct {
-      border-color: var(--green);
-      background: rgba(16, 185, 129, 0.18);
-      color: #ECFDF5;
-    }
-
-    .option-btn.wrong {
-      border-color: var(--red);
-      background: rgba(239, 68, 68, 0.18);
-      color: #FEF2F2;
-    }
+    .option-btn.correct { border-color: #10B981; background: rgba(16, 185, 129, 0.18); color: #ECFDF5; }
+    .option-btn.wrong { border-color: #EF4444; background: rgba(239, 68, 68, 0.18); color: #FEF2F2; }
 
     .feedback-box {
       margin-top: 12px;
       padding: 14px;
       border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid #243354;
       background: #090F1D;
     }
 
@@ -255,7 +195,7 @@
       width: 100%;
       background: #090F1D;
       border: 1px solid #2A3A5E;
-      color: var(--text);
+      color: #F8FAFC;
       border-radius: 10px;
       padding: 9px 12px;
       font-size: 0.9rem;
@@ -270,7 +210,7 @@
 
     .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .muted { color: var(--muted); font-size: 0.86rem; }
+    .muted { color: #94A3B8; font-size: 0.86rem; }
   </style>
 </head>
 <body>
@@ -300,19 +240,19 @@
           <div class="subject-card" data-subject="Physique-Chimie">
             <span class="pill pill-amber">الفيزياء والكيمياء</span>
             <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">Physique-Chimie</h2>
-            <div class="muted" id="meta-Physique-Chimie"></div>
+            <div class="muted" id="meta-Physique-Chimie">1 دروس • 7 قاعدة • 8 سؤال QCM</div>
           </div>
 
           <div class="subject-card" data-subject="Mathématiques">
             <span class="pill" style="border-color:#60A5FA; color:#93C5FD;">الرياضيات</span>
             <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">Mathématiques</h2>
-            <div class="muted" id="meta-Mathématiques"></div>
+            <div class="muted" id="meta-Mathématiques">0 دروس • 0 قاعدة • 0 سؤال QCM</div>
           </div>
 
           <div class="subject-card" data-subject="SVT">
             <span class="pill pill-green">علوم الحياة والأرض</span>
             <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">SVT</h2>
-            <div class="muted" id="meta-SVT"></div>
+            <div class="muted" id="meta-SVT">0 دروس • 0 قاعدة • 0 سؤال QCM</div>
           </div>
         </div>
       </div>
@@ -477,666 +417,10 @@
   </main>
 
   <script>
-    (function () {
-      const BASE_BAC_RULES = [];
-      const BASE_BAC_QCM = [];
-      const BAC_STORAGE_KEY = 'bac_rules_site_v1';
-
-      let userState = {
-        customRules: [],
-        customQcm: [],
-        deletedIds: [],
-        mistakesIds: [],
-        hardIds: []
-      };
-
-      let currentSubject = 'Physique-Chimie';
-      let currentChapter = '';
-      let chapterMode = 'rules';
-      let quizQueue = [];
-      let quizIndex = 0;
-      let quizScore = { correct: 0, wrong: 0 };
-      let answeredCurrent = false;
-      let specialQuizScope = 'home';
-      let activeQuizContainerId = 'ch-quiz-container';
-      let activeQuizTitleLabel = '';
-      let pendingDeleteId = null;
-
-      function showManageNotice(msg) {
-        const el = document.getElementById('manage-notice');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-      }
-
-      function loadBacState() {
-        try {
-          if (!window.localStorage) return;
-          const raw = window.localStorage.getItem(BAC_STORAGE_KEY);
-          if (raw) {
-            const p = JSON.parse(raw);
-            userState = {
-              customRules: Array.isArray(p.customRules) ? p.customRules : [],
-              customQcm: Array.isArray(p.customQcm) ? p.customQcm : [],
-              deletedIds: Array.isArray(p.deletedIds) ? p.deletedIds : [],
-              mistakesIds: Array.isArray(p.mistakesIds) ? p.mistakesIds : [],
-              hardIds: Array.isArray(p.hardIds) ? p.hardIds : []
-            };
-          }
-        } catch (e) {
-          console.error(e);
-        }
-      }
-
-      function saveBacState() {
-        try {
-          if (window.localStorage) {
-            window.localStorage.setItem(BAC_STORAGE_KEY, JSON.stringify(userState));
-          }
-        } catch (e) {
-          console.error(e);
-        }
-        updateHeaderBadges();
-      }
-
-      function getAllRules() {
-        const weeklyRules = typeof WEEKLY_BAC_RULES !== 'undefined' && Array.isArray(WEEKLY_BAC_RULES) ? WEEKLY_BAC_RULES : [];
-        const merged = [...BASE_BAC_RULES, ...weeklyRules, ...userState.customRules];
-        const map = new Map();
-        merged.forEach(item => {
-          if (item && item.id && !userState.deletedIds.includes(item.id)) {
-            map.set(item.id, item);
-          }
-        });
-        return Array.from(map.values());
-      }
-
-      function getAllQcm() {
-        const weeklyQcm = typeof WEEKLY_BAC_QCM !== 'undefined' && Array.isArray(WEEKLY_BAC_QCM) ? WEEKLY_BAC_QCM : [];
-        const merged = [...BASE_BAC_QCM, ...weeklyQcm, ...userState.customQcm];
-        const map = new Map();
-        merged.forEach(item => {
-          if (item && item.id && !userState.deletedIds.includes(item.id)) {
-            map.set(item.id, item);
-          }
-        });
-        return Array.from(map.values());
-      }
-
-      function getChaptersForSubject(subject) {
-        const rules = getAllRules().filter(r => r.subject === subject);
-        const qcms = getAllQcm().filter(q => q.subject === subject);
-        const set = new Set([
-          ...rules.map(r => r.chapter),
-          ...qcms.map(q => q.chapter)
-        ]);
-        return Array.from(set);
-      }
-
-      function updateHeaderBadges() {
-        document.getElementById('count-mistakes').textContent = userState.mistakesIds.length;
-        document.getElementById('count-hard').textContent = userState.hardIds.length;
-
-        ['Physique-Chimie', 'Mathématiques', 'SVT'].forEach(subj => {
-          const chCount = getChaptersForSubject(subj).length;
-          const rCount = getAllRules().filter(r => r.subject === subj).length;
-          const qCount = getAllQcm().filter(q => q.subject === subj).length;
-          const el = document.getElementById('meta-' + subj);
-          if (el) el.textContent = `${chCount} دروس • ${rCount} قاعدة • ${qCount} سؤال QCM`;
-        });
-      }
-
-      function showSection(id) {
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-      }
-
-      function setActiveNav(key) {
-        document.querySelectorAll('.nav-btn[data-nav]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-nav') === key);
-        });
-      }
-
-      function goHome() {
-        updateHeaderBadges();
-        setActiveNav('home');
-        showSection('page-home');
-      }
-
-      function openSubject(subject) {
-        currentSubject = subject;
-        document.getElementById('chapters-subject-badge').textContent = subject;
-        document.getElementById('chapters-subject-title').textContent = 'قائمة الدروس — ' + subject;
-
-        const chapters = getChaptersForSubject(subject);
-        const listEl = document.getElementById('chapters-list');
-
-        if (!chapters.length) {
-          listEl.innerHTML = `<div class="muted">لا توجد دروس مضافة في هذه المادة بعد. أرسل صورة الدرس لنولّد لك الكود وتلصقه في الأسفل.</div>`;
-        } else {
-          listEl.innerHTML = chapters.map(ch => {
-            const rNum = getAllRules().filter(r => r.subject === subject && r.chapter === ch).length;
-            const qNum = getAllQcm().filter(q => q.subject === subject && q.chapter === ch).length;
-            return `
-              <div class="chapter-item">
-                <div>
-                  <strong style="font-size:1.03rem;">${escapeHtml(ch)}</strong>
-                  <div class="muted" style="margin-top:3px;">${rNum} قاعدة • ${qNum} سؤال QCM</div>
-                </div>
-                <div class="flex-gap">
-                  <button class="btn-primary open-ch-btn" data-chapter="${escapeAttr(ch)}" data-mode="rules">القواعد</button>
-                  <button class="btn-green open-ch-btn" data-chapter="${escapeAttr(ch)}" data-mode="quiz">اختبار QCM</button>
-                </div>
-              </div>
-            `;
-          }).join('');
-
-          listEl.querySelectorAll('.open-ch-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              openChapter(currentSubject, btn.getAttribute('data-chapter'), btn.getAttribute('data-mode'));
-            });
-          });
-        }
-
-        showSection('page-chapters');
-      }
-
-      function openChapter(subject, chapter, mode = 'rules') {
-        currentSubject = subject;
-        currentChapter = chapter;
-        document.getElementById('ch-breadcrumb').textContent = `${subject} / ${chapter}`;
-        document.getElementById('ch-title').textContent = chapter;
-        showSection('page-chapter');
-        setChapterMode(mode);
-      }
-
-      function setChapterMode(mode) {
-        chapterMode = mode;
-        document.getElementById('btn-mode-rules').classList.toggle('active', mode === 'rules');
-        document.getElementById('btn-mode-quiz').classList.toggle('active', mode === 'quiz');
-
-        const rulesBox = document.getElementById('ch-rules-container');
-        const quizBox = document.getElementById('ch-quiz-container');
-
-        if (mode === 'rules') {
-          rulesBox.style.display = 'block';
-          quizBox.style.display = 'none';
-          renderChapterRules();
-        } else {
-          rulesBox.style.display = 'none';
-          quizBox.style.display = 'block';
-          const items = getAllQcm().filter(q => q.subject === currentSubject && q.chapter === currentChapter);
-          initQuizSession(items, `اختبار الدرس: ${currentChapter}`, 'ch-quiz-container', 'chapter');
-        }
-      }
-
-      function renderChapterRules() {
-        const rules = getAllRules().filter(r => r.subject === currentSubject && r.chapter === currentChapter);
-        const container = document.getElementById('ch-rules-container');
-
-        if (!rules.length) {
-          container.innerHTML = `<div class="card muted">لا توجد قواعد مسجلة في هذا الدرس بعد.</div>`;
-          return;
-        }
-
-        const grouped = {};
-        rules.forEach(r => {
-          const g = r.group || 'القواعد الأساسية';
-          if (!grouped[g]) grouped[g] = [];
-          grouped[g].push(r);
-        });
-
-        container.innerHTML = Object.entries(grouped).map(([groupName, list]) => `
-          <div class="card">
-            <div class="rule-group-title" style="margin-top:0;">📌 ${escapeHtml(groupName)}</div>
-            ${list.map(rule => `
-              <div class="rule-card">
-                <div style="font-weight:800; font-size:0.98rem;">${escapeHtml(rule.title || '')}</div>
-                <div class="formula-box" dir="ltr">${escapeHtml(rule.formula || '')}</div>
-                ${rule.symbols ? `<div class="muted"><strong>الرموز:</strong> ${escapeHtml(rule.symbols)}</div>` : ''}
-                ${rule.units ? `<div class="muted" style="margin-top:3px;"><strong>الوحدات:</strong> <span dir="ltr">${escapeHtml(rule.units)}</span></div>` : ''}
-              </div>
-            `).join('')}
-          </div>
-        `).join('');
-      }
-
-      function shuffleArray(arr) {
-        const copy = [...arr];
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-      }
-
-      function initQuizSession(sourceQuestions, titleLabel, targetContainerId, scopeType) {
-        specialQuizScope = scopeType;
-        activeQuizContainerId = targetContainerId;
-        activeQuizTitleLabel = titleLabel;
-        quizQueue = shuffleArray(sourceQuestions);
-        quizIndex = 0;
-        quizScore = { correct: 0, wrong: 0 };
-        answeredCurrent = false;
-        renderQuizQuestion();
-      }
-
-      function renderQuizQuestion() {
-        const container = document.getElementById(activeQuizContainerId);
-        if (!quizQueue.length) {
-          container.innerHTML = `
-            <div class="card" style="text-align:center;">
-              <h3 style="margin:0 0 6px;">${escapeHtml(activeQuizTitleLabel)}</h3>
-              <p class="muted">لا توجد أسئلة متاحة في هذا القسم حالياً.</p>
-            </div>
-          `;
-          return;
-        }
-
-        if (quizIndex >= quizQueue.length) {
-          container.innerHTML = `
-            <div class="card" style="text-align:center;">
-              <h3 style="margin:0 0 8px;">🎉 انتهت المراجعة — ${escapeHtml(activeQuizTitleLabel)}</h3>
-              <div class="flex-gap" style="justify-content:center; margin:12px 0;">
-                <span class="pill pill-green">صحيحة: ${quizScore.correct}</span>
-                <span class="pill pill-red">خاطئة: ${quizScore.wrong}</span>
-              </div>
-              <button class="btn-primary" id="btn-restart-quiz">🔄 إعادة الاختبار بترتيب عشوائي</button>
-            </div>
-          `;
-          document.getElementById('btn-restart-quiz').addEventListener('click', restartCurrentQuiz);
-          return;
-        }
-
-        const q = quizQueue[quizIndex];
-        const letters = ['A', 'B', 'C', 'D'];
-        const isHard = userState.hardIds.includes(q.id);
-
-        container.innerHTML = `
-          <div class="card">
-            <div class="flex-between" style="margin-bottom:10px;">
-              <span class="pill">سؤال ${quizIndex + 1} من ${quizQueue.length} • ${escapeHtml(q.chapter)}</span>
-              <div class="flex-gap">
-                <span class="pill pill-green">✔ ${quizScore.correct}</span>
-                <span class="pill pill-red">✘ ${quizScore.wrong}</span>
-                <button class="btn-secondary" id="btn-toggle-hard" style="padding:5px 10px; font-size:0.78rem;">
-                  ${isHard ? '⭐ ضمن الصعبة' : '☆ صعب'}
-                </button>
-              </div>
-            </div>
-
-            <h3 style="margin:8px 0 14px; font-size:1.06rem;">${escapeHtml(q.question)}</h3>
-
-            <div id="qcm-options-list">
-              ${q.options.map((opt, idx) => `
-                <button class="option-btn" data-opt-idx="${idx}">
-                  <strong>${letters[idx]}.</strong>
-                  <span>${escapeHtml(opt)}</span>
-                </button>
-              `).join('')}
-            </div>
-
-            <div id="qcm-feedback-area"></div>
-          </div>
-        `;
-
-        document.getElementById('btn-toggle-hard').addEventListener('click', () => {
-          toggleHardQuestion(q.id);
-        });
-
-        container.querySelectorAll('.option-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            selectQuizAnswer(Number(btn.getAttribute('data-opt-idx')));
-          });
-        });
-      }
-
-      function selectQuizAnswer(chosenIdx) {
-        if (answeredCurrent) return;
-        answeredCurrent = true;
-
-        const q = quizQueue[quizIndex];
-        const isCorrect = chosenIdx === q.correctIndex;
-        const allBtns = document.querySelectorAll(`#${activeQuizContainerId} .option-btn`);
-
-        allBtns.forEach(btn => {
-          btn.disabled = true;
-          const idx = Number(btn.getAttribute('data-opt-idx'));
-          if (idx === q.correctIndex) {
-            btn.classList.add('correct');
-          } else if (idx === chosenIdx && !isCorrect) {
-            btn.classList.add('wrong');
-          }
-        });
-
-        if (isCorrect) {
-          quizScore.correct++;
-          userState.mistakesIds = userState.mistakesIds.filter(id => id !== q.id);
-        } else {
-          quizScore.wrong++;
-          if (!userState.mistakesIds.includes(q.id)) {
-            userState.mistakesIds.push(q.id);
-          }
-        }
-        saveBacState();
-
-        document.getElementById('qcm-feedback-area').innerHTML = `
-          <div class="feedback-box">
-            <div style="font-weight:800; color:${isCorrect ? '#6EE7B7' : '#FCA5A5'}; margin-bottom:6px;">
-              ${isCorrect ? '✅ إجابة صحيحة — اخترت القاعدة المناسبة!' : '❌ إجابة غير صحيحة — راجع القاعدة المناسبة أدناه:'}
-            </div>
-            <div style="font-size:0.92rem; color:#FDE68A;">
-              <strong>القاعدة الصحيحة:</strong> ${escapeHtml(q.ruleText || q.options[q.correctIndex])}
-            </div>
-            <div style="margin-top:12px;">
-              <button class="btn-primary" id="btn-next-q">السؤال التالي ←</button>
-            </div>
-          </div>
-        `;
-
-        document.getElementById('btn-next-q').addEventListener('click', () => {
-          quizIndex++;
-          answeredCurrent = false;
-          renderQuizQuestion();
-        });
-      }
-
-      function restartCurrentQuiz() {
-        let pool = [];
-        if (specialQuizScope === 'chapter') {
-          pool = getAllQcm().filter(q => q.subject === currentSubject && q.chapter === currentChapter);
-        } else if (specialQuizScope === 'subject-all') {
-          pool = getAllQcm().filter(q => q.subject === currentSubject);
-        } else if (specialQuizScope === 'mistakes') {
-          pool = getAllQcm().filter(q => userState.mistakesIds.includes(q.id));
-        } else if (specialQuizScope === 'hard') {
-          pool = getAllQcm().filter(q => userState.hardIds.includes(q.id));
-        }
-        initQuizSession(pool, activeQuizTitleLabel, activeQuizContainerId, specialQuizScope);
-      }
-
-      function toggleHardQuestion(qId) {
-        if (userState.hardIds.includes(qId)) {
-          userState.hardIds = userState.hardIds.filter(id => id !== qId);
-        } else {
-          userState.hardIds.push(qId);
-        }
-        saveBacState();
-        renderQuizQuestion();
-      }
-
-      function startSubjectAllQuiz() {
-        const pool = getAllQcm().filter(q => q.subject === currentSubject);
-        document.getElementById('special-quiz-badge').textContent = currentSubject;
-        document.getElementById('special-quiz-title').textContent = `جميع أسئلة مادة ${currentSubject}`;
-        setActiveNav('home');
-        showSection('page-special-quiz');
-        initQuizSession(pool, `جميع أسئلة ${currentSubject}`, 'special-quiz-body', 'subject-all');
-      }
-
-      function startSpecialQuiz(mode) {
-        if (mode === 'mistakes') {
-          const pool = getAllQcm().filter(q => userState.mistakesIds.includes(q.id));
-          document.getElementById('special-quiz-badge').textContent = 'مراجعة الأخطاء';
-          document.getElementById('special-quiz-title').textContent = 'الأسئلة التي أخطأت فيها سابقاً';
-          setActiveNav('review-mistakes');
-          showSection('page-special-quiz');
-          initQuizSession(pool, 'مراجعة الأخطاء', 'special-quiz-body', 'mistakes');
-        } else if (mode === 'hard') {
-          const pool = getAllQcm().filter(q => userState.hardIds.includes(q.id));
-          document.getElementById('special-quiz-badge').textContent = 'الأسئلة الصعبة';
-          document.getElementById('special-quiz-title').textContent = 'مراجعة الأسئلة المحددة كصعبة';
-          setActiveNav('review-hard');
-          showSection('page-special-quiz');
-          initQuizSession(pool, 'الأسئلة الصعبة', 'special-quiz-body', 'hard');
-        }
-      }
-
-      function openManagePage() {
-        setActiveNav('manage');
-        showSection('page-manage');
-        renderManageQcmList();
-      }
-
-      function addRuleFromForm() {
-        const subject = document.getElementById('new-rule-subject').value;
-        const chapter = document.getElementById('new-rule-chapter').value.trim();
-        const group = document.getElementById('new-rule-group').value.trim() || 'القواعد الأساسية';
-        const title = document.getElementById('new-rule-title').value.trim();
-        const formula = document.getElementById('new-rule-formula').value.trim();
-        const symbols = document.getElementById('new-rule-symbols').value.trim();
-        const units = document.getElementById('new-rule-units').value.trim();
-
-        if (!chapter || !formula) {
-          showManageNotice('يرجى إدخال اسم الدرس والصيغة الرياضية للقاعدة.');
-          return;
-        }
-
-        userState.customRules.push({
-          id: 'rule_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          subject, chapter, group, title, formula, symbols, units
-        });
-        saveBacState();
-        document.getElementById('new-rule-title').value = '';
-        document.getElementById('new-rule-formula').value = '';
-        document.getElementById('new-rule-symbols').value = '';
-        document.getElementById('new-rule-units').value = '';
-        showManageNotice('تمت إضافة القاعدة بنجاح.');
-      }
-
-      function addQcmFromForm() {
-        const subject = document.getElementById('new-qcm-subject').value;
-        const chapter = document.getElementById('new-qcm-chapter').value.trim();
-        const question = document.getElementById('new-qcm-question').value.trim();
-        const opts = [
-          document.getElementById('new-qcm-opt0').value.trim(),
-          document.getElementById('new-qcm-opt1').value.trim(),
-          document.getElementById('new-qcm-opt2').value.trim(),
-          document.getElementById('new-qcm-opt3').value.trim()
-        ];
-        const correctIndex = Number(document.getElementById('new-qcm-correct').value) || 0;
-        const ruleText = document.getElementById('new-qcm-rule').value.trim();
-
-        if (!chapter || !question || opts.some(o => !o)) {
-          showManageNotice('يرجى إدخال الدرس والسؤال والاختيارات الأربعة.');
-          return;
-        }
-
-        userState.customQcm.push({
-          id: 'qcm_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          subject, chapter, question, options: opts, correctIndex, ruleText
-        });
-        saveBacState();
-        document.getElementById('new-qcm-question').value = '';
-        ['0', '1', '2', '3'].forEach(i => { document.getElementById('new-qcm-opt' + i).value = ''; });
-        document.getElementById('new-qcm-rule').value = '';
-        renderManageQcmList();
-        showManageNotice('تمت إضافة السؤال بنجاح.');
-      }
-
-      function renderManageQcmList() {
-        const all = getAllQcm();
-        const box = document.getElementById('manage-qcm-list');
-        if (!all.length) {
-          box.innerHTML = `<div class="muted">لا توجد أسئلة حالياً.</div>`;
-          return;
-        }
-
-        box.innerHTML = all.map(q => {
-          const isPendingDel = pendingDeleteId === q.id;
-          return `
-            <div class="rule-card" data-q-id="${escapeAttr(q.id)}">
-              <div class="flex-between">
-                <div>
-                  <span class="pill">${escapeHtml(q.subject)} • ${escapeHtml(q.chapter)}</span>
-                  <div style="font-weight:700; margin-top:6px;">${escapeHtml(q.question)}</div>
-                </div>
-                <div class="flex-gap">
-                  <button class="btn-secondary edit-q-btn" style="padding:6px 10px; font-size:0.78rem;">تعديل</button>
-                  <button class="btn-red del-q-btn">${isPendingDel ? 'تأكيد الحذف' : 'حذف'}</button>
-                </div>
-              </div>
-              <div class="edit-q-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-                <div style="margin-bottom:8px;">
-                  <label class="muted">نص السؤال</label>
-                  <input type="text" class="edit-q-input" value="${escapeAttr(q.question)}" />
-                </div>
-                <div style="margin-bottom:8px;">
-                  <label class="muted">القاعدة الصحيحة</label>
-                  <input type="text" class="edit-rule-input" value="${escapeAttr(q.ruleText || '')}" />
-                </div>
-                <div class="flex-gap">
-                  <button class="btn-primary save-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">حفظ التعديل</button>
-                  <button class="btn-secondary cancel-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">إلغاء</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        box.querySelectorAll('.rule-card[data-q-id]').forEach(card => {
-          const qId = card.getAttribute('data-q-id');
-          const item = all.find(x => x.id === qId);
-          const editPanel = card.querySelector('.edit-q-panel');
-
-          card.querySelector('.edit-q-btn').addEventListener('click', () => {
-            editPanel.style.display = editPanel.style.display === 'none' ? 'block' : 'none';
-          });
-
-          card.querySelector('.cancel-edit-q-btn').addEventListener('click', () => {
-            editPanel.style.display = 'none';
-          });
-
-          card.querySelector('.save-edit-q-btn').addEventListener('click', () => {
-            if (!item) return;
-            const newQ = card.querySelector('.edit-q-input').value.trim();
-            const newR = card.querySelector('.edit-rule-input').value.trim();
-            if (!newQ) {
-              showManageNotice('لا يمكن ترك نص السؤال فارغاً.');
-              return;
-            }
-            userState.customQcm = userState.customQcm.filter(x => x.id !== qId);
-            userState.customQcm.push({
-              ...item,
-              question: newQ,
-              ruleText: newR
-            });
-            saveBacState();
-            renderManageQcmList();
-            showManageNotice('تم تحديث السؤال بنجاح.');
-          });
-
-          card.querySelector('.del-q-btn').addEventListener('click', () => {
-            if (pendingDeleteId !== qId) {
-              pendingDeleteId = qId;
-              renderManageQcmList();
-              return;
-            }
-            pendingDeleteId = null;
-            deleteItemById(qId);
-          });
-        });
-      }
-
-      function deleteItemById(id) {
-        userState.customRules = userState.customRules.filter(x => x.id !== id);
-        userState.customQcm = userState.customQcm.filter(x => x.id !== id);
-        if (!userState.deletedIds.includes(id)) {
-          userState.deletedIds.push(id);
-        }
-        saveBacState();
-        renderManageQcmList();
-        showManageNotice('تم حذف العنصر.');
-      }
-
-      function exportBacJSON() {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          userState
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'bac-rules-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-        a.click();
-      }
-
-      function importBacJSON(ev) {
-        const file = ev.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          try {
-            const parsed = JSON.parse(e.target.result);
-            const incoming = parsed.userState || parsed;
-            if (incoming) {
-              userState = {
-                customRules: Array.isArray(incoming.customRules) ? incoming.customRules : [],
-                customQcm: Array.isArray(incoming.customQcm) ? incoming.customQcm : [],
-                deletedIds: Array.isArray(incoming.deletedIds) ? incoming.deletedIds : [],
-                mistakesIds: Array.isArray(incoming.mistakesIds) ? incoming.mistakesIds : [],
-                hardIds: Array.isArray(incoming.hardIds) ? incoming.hardIds : []
-              };
-              saveBacState();
-              renderManageQcmList();
-              showManageNotice('تم استيراد البيانات بنجاح.');
-            }
-          } catch (err) {
-            showManageNotice('تعذر قراءة الملف.');
-          }
-        };
-        reader.readAsText(file);
-        ev.target.value = '';
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      function escapeAttr(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/'/g, '&#39;')
-          .replace(/"/g, '&quot;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-      }
-
-      document.getElementById('brand-home-btn').addEventListener('click', goHome);
-      document.getElementById('nav-home-btn').addEventListener('click', goHome);
-      document.getElementById('nav-mistakes-btn').addEventListener('click', () => startSpecialQuiz('mistakes'));
-      document.getElementById('nav-hard-btn').addEventListener('click', () => startSpecialQuiz('hard'));
-      document.getElementById('nav-manage-btn').addEventListener('click', openManagePage);
-
-      document.querySelectorAll('.subject-card[data-subject]').forEach(card => {
-        card.addEventListener('click', () => {
-          openSubject(card.getAttribute('data-subject'));
-        });
-      });
-
-      document.getElementById('btn-subject-all-quiz').addEventListener('click', startSubjectAllQuiz);
-      document.getElementById('btn-back-home').addEventListener('click', goHome);
-      document.getElementById('btn-back-chapters').addEventListener('click', () => openSubject(currentSubject));
-      document.getElementById('btn-mode-rules').addEventListener('click', () => setChapterMode('rules'));
-      document.getElementById('btn-mode-quiz').addEventListener('click', () => setChapterMode('quiz'));
-      document.getElementById('btn-special-home').addEventListener('click', goHome);
-      document.getElementById('btn-export-json').addEventListener('click', exportBacJSON);
-      document.getElementById('input-import-json').addEventListener('change', importBacJSON);
-      document.getElementById('btn-add-rule').addEventListener('click', addRuleFromForm);
-      document.getElementById('btn-add-qcm').addEventListener('click', addQcmFromForm);
-
-      loadBacState();
-      updateHeaderBadges();
-    })();
-
     // =====================================================================
     // 👇 مكان الإضافة الأسبوعية (ألصق الأكواد التي أعطيك إياها هنا في الأسفل) 👇
     // =====================================================================
-    const WEEKLY_BAC_RULES = [
+    var WEEKLY_BAC_RULES = [
       {
         id: 'rule_dec_math_1',
         subject: 'Physique-Chimie',
@@ -1209,7 +493,7 @@
       }
     ];
 
-    const WEEKLY_BAC_QCM = [
+    var WEEKLY_BAC_QCM = [
       {
         id: 'qcm_dec_1',
         subject: 'Physique-Chimie',
@@ -1326,6 +610,659 @@
     // =====================================================================
     // 👆 نهاية مكان الإضافة الأسبوعية 👆
     // =====================================================================
+
+    var BASE_BAC_RULES = [];
+    var BASE_BAC_QCM = [];
+    var BAC_STORAGE_KEY = 'bac_rules_site_v1';
+
+    var userState = {
+      customRules: [],
+      customQcm: [],
+      deletedIds: [],
+      mistakesIds: [],
+      hardIds: []
+    };
+
+    var currentSubject = 'Physique-Chimie';
+    var currentChapter = '';
+    var chapterMode = 'rules';
+    var quizQueue = [];
+    var quizIndex = 0;
+    var quizScore = { correct: 0, wrong: 0 };
+    var answeredCurrent = false;
+    var specialQuizScope = 'home';
+    var activeQuizContainerId = 'ch-quiz-container';
+    var activeQuizTitleLabel = '';
+    var pendingDeleteId = null;
+
+    function showManageNotice(msg) {
+      var el = document.getElementById('manage-notice');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+
+    function loadBacState() {
+      try {
+        if (!window.localStorage) return;
+        var raw = window.localStorage.getItem(BAC_STORAGE_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          userState = {
+            customRules: Array.isArray(p.customRules) ? p.customRules : [],
+            customQcm: Array.isArray(p.customQcm) ? p.customQcm : [],
+            deletedIds: Array.isArray(p.deletedIds) ? p.deletedIds : [],
+            mistakesIds: Array.isArray(p.mistakesIds) ? p.mistakesIds : [],
+            hardIds: Array.isArray(p.hardIds) ? p.hardIds : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveBacState() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(BAC_STORAGE_KEY, JSON.stringify(userState));
+        }
+      } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    function getAllRules() {
+      var weekly = Array.isArray(window.WEEKLY_BAC_RULES) ? window.WEEKLY_BAC_RULES : [];
+      var merged = BASE_BAC_RULES.concat(weekly, userState.customRules);
+      var map = {};
+      var res = [];
+      for (var i = 0; i < merged.length; i++) {
+        var item = merged[i];
+        if (item && item.id && userState.deletedIds.indexOf(item.id) === -1) {
+          if (!map[item.id]) {
+            res.push(item);
+          } else {
+            for (var k = 0; k < res.length; k++) {
+              if (res[k].id === item.id) res[k] = item;
+            }
+          }
+          map[item.id] = true;
+        }
+      }
+      return res;
+    }
+
+    function getAllQcm() {
+      var weekly = Array.isArray(window.WEEKLY_BAC_QCM) ? window.WEEKLY_BAC_QCM : [];
+      var merged = BASE_BAC_QCM.concat(weekly, userState.customQcm);
+      var map = {};
+      var res = [];
+      for (var i = 0; i < merged.length; i++) {
+        var item = merged[i];
+        if (item && item.id && userState.deletedIds.indexOf(item.id) === -1) {
+          if (!map[item.id]) {
+            res.push(item);
+          } else {
+            for (var k = 0; k < res.length; k++) {
+              if (res[k].id === item.id) res[k] = item;
+            }
+          }
+          map[item.id] = true;
+        }
+      }
+      return res;
+    }
+
+    function getChaptersForSubject(subject) {
+      var rules = getAllRules().filter(function (r) { return r.subject === subject; });
+      var qcms = getAllQcm().filter(function (q) { return q.subject === subject; });
+      var list = [];
+      rules.forEach(function (r) { if (list.indexOf(r.chapter) === -1) list.push(r.chapter); });
+      qcms.forEach(function (q) { if (list.indexOf(q.chapter) === -1) list.push(q.chapter); });
+      return list;
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById('count-mistakes').textContent = userState.mistakesIds.length;
+      document.getElementById('count-hard').textContent = userState.hardIds.length;
+
+      ['Physique-Chimie', 'Mathématiques', 'SVT'].forEach(function (subj) {
+        var chCount = getChaptersForSubject(subj).length;
+        var rCount = getAllRules().filter(function (r) { return r.subject === subj; }).length;
+        var qCount = getAllQcm().filter(function (q) { return q.subject === subj; }).length;
+        var el = document.getElementById('meta-' + subj);
+        if (el) el.textContent = chCount + ' دروس • ' + rCount + ' قاعدة • ' + qCount + ' سؤال QCM';
+      });
+    }
+
+    function showSection(id) {
+      var pages = document.querySelectorAll('.page');
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active');
+      }
+      document.getElementById(id).classList.add('active');
+    }
+
+    function setActiveNav(key) {
+      var btns = document.querySelectorAll('.nav-btn[data-nav]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', btns[i].getAttribute('data-nav') === key);
+      }
+    }
+
+    function goHome() {
+      updateHeaderBadges();
+      setActiveNav('home');
+      showSection('page-home');
+    }
+
+    function openSubject(subject) {
+      currentSubject = subject;
+      document.getElementById('chapters-subject-badge').textContent = subject;
+      document.getElementById('chapters-subject-title').textContent = 'قائمة الدروس — ' + subject;
+
+      var chapters = getChaptersForSubject(subject);
+      var listEl = document.getElementById('chapters-list');
+
+      if (!chapters.length) {
+        listEl.innerHTML = '<div class="muted">لا توجد دروس مضافة في هذه المادة بعد. أرسل صورة الدرس لنولّد لك الكود وتلصقه في الأسفل.</div>';
+      } else {
+        listEl.innerHTML = chapters.map(function (ch) {
+          var rNum = getAllRules().filter(function (r) { return r.subject === subject && r.chapter === ch; }).length;
+          var qNum = getAllQcm().filter(function (q) { return q.subject === subject && q.chapter === ch; }).length;
+          return '<div class="chapter-item">' +
+            '<div><strong style="font-size:1.03rem;">' + escapeHtml(ch) + '</strong>' +
+            '<div class="muted" style="margin-top:3px;">' + rNum + ' قاعدة • ' + qNum + ' سؤال QCM</div></div>' +
+            '<div class="flex-gap">' +
+            '<button class="btn-primary open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="rules">القواعد</button>' +
+            '<button class="btn-green open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="quiz">اختبار QCM</button>' +
+            '</div></div>';
+        }).join('');
+
+        var chBtns = listEl.querySelectorAll('.open-ch-btn');
+        for (var i = 0; i < chBtns.length; i++) {
+          chBtns[i].addEventListener('click', function () {
+            openChapter(currentSubject, this.getAttribute('data-chapter'), this.getAttribute('data-mode'));
+          });
+        }
+      }
+
+      showSection('page-chapters');
+    }
+
+    function openChapter(subject, chapter, mode) {
+      currentSubject = subject;
+      currentChapter = chapter;
+      document.getElementById('ch-breadcrumb').textContent = subject + ' / ' + chapter;
+      document.getElementById('ch-title').textContent = chapter;
+      showSection('page-chapter');
+      setChapterMode(mode || 'rules');
+    }
+
+    function setChapterMode(mode) {
+      chapterMode = mode;
+      document.getElementById('btn-mode-rules').classList.toggle('active', mode === 'rules');
+      document.getElementById('btn-mode-quiz').classList.toggle('active', mode === 'quiz');
+
+      var rulesBox = document.getElementById('ch-rules-container');
+      var quizBox = document.getElementById('ch-quiz-container');
+
+      if (mode === 'rules') {
+        rulesBox.style.display = 'block';
+        quizBox.style.display = 'none';
+        renderChapterRules();
+      } else {
+        rulesBox.style.display = 'none';
+        quizBox.style.display = 'block';
+        var items = getAllQcm().filter(function (q) { return q.subject === currentSubject && q.chapter === currentChapter; });
+        initQuizSession(items, 'اختبار الدرس: ' + currentChapter, 'ch-quiz-container', 'chapter');
+      }
+    }
+
+    function renderChapterRules() {
+      var rules = getAllRules().filter(function (r) { return r.subject === currentSubject && r.chapter === currentChapter; });
+      var container = document.getElementById('ch-rules-container');
+
+      if (!rules.length) {
+        container.innerHTML = '<div class="card muted">لا توجد قواعد مسجلة في هذا الدرس بعد.</div>';
+        return;
+      }
+
+      var grouped = {};
+      var groupOrder = [];
+      rules.forEach(function (r) {
+        var g = r.group || 'القواعد الأساسية';
+        if (!grouped[g]) {
+          grouped[g] = [];
+          groupOrder.push(g);
+        }
+        grouped[g].push(r);
+      });
+
+      container.innerHTML = groupOrder.map(function (groupName) {
+        var list = grouped[groupName];
+        return '<div class="card">' +
+          '<div class="rule-group-title" style="margin-top:0;">📌 ' + escapeHtml(groupName) + '</div>' +
+          list.map(function (rule) {
+            return '<div class="rule-card">' +
+              '<div style="font-weight:800; font-size:0.98rem;">' + escapeHtml(rule.title || '') + '</div>' +
+              '<div class="formula-box" dir="ltr">' + escapeHtml(rule.formula || '') + '</div>' +
+              (rule.symbols ? '<div class="muted"><strong>الرموز:</strong> ' + escapeHtml(rule.symbols) + '</div>' : '') +
+              (rule.units ? '<div class="muted" style="margin-top:3px;"><strong>الوحدات:</strong> <span dir="ltr">' + escapeHtml(rule.units) + '</span></div>' : '') +
+              '</div>';
+          }).join('') +
+          '</div>';
+      }).join('');
+    }
+
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function initQuizSession(sourceQuestions, titleLabel, targetContainerId, scopeType) {
+      specialQuizScope = scopeType;
+      activeQuizContainerId = targetContainerId;
+      activeQuizTitleLabel = titleLabel;
+      quizQueue = shuffleArray(sourceQuestions);
+      quizIndex = 0;
+      quizScore = { correct: 0, wrong: 0 };
+      answeredCurrent = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      var container = document.getElementById(activeQuizContainerId);
+      if (!quizQueue.length) {
+        container.innerHTML = '<div class="card" style="text-align:center;">' +
+          '<h3 style="margin:0 0 6px;">' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
+          '<p class="muted">لا توجد أسئلة متاحة في هذا القسم حالياً.</p></div>';
+        return;
+      }
+
+      if (quizIndex >= quizQueue.length) {
+        container.innerHTML = '<div class="card" style="text-align:center;">' +
+          '<h3 style="margin:0 0 8px;">🎉 انتهت المراجعة — ' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
+          '<div class="flex-gap" style="justify-content:center; margin:12px 0;">' +
+          '<span class="pill pill-green">صحيحة: ' + quizScore.correct + '</span>' +
+          '<span class="pill pill-red">خاطئة: ' + quizScore.wrong + '</span></div>' +
+          '<button class="btn-primary" id="btn-restart-quiz">🔄 إعادة الاختبار بترتيب عشوائي</button></div>';
+        document.getElementById('btn-restart-quiz').addEventListener('click', restartCurrentQuiz);
+        return;
+      }
+
+      var q = quizQueue[quizIndex];
+      var letters = ['A', 'B', 'C', 'D'];
+      var isHard = userState.hardIds.indexOf(q.id) !== -1;
+
+      container.innerHTML = '<div class="card">' +
+        '<div class="flex-between" style="margin-bottom:10px;">' +
+        '<span class="pill">سؤال ' + (quizIndex + 1) + ' من ' + quizQueue.length + ' • ' + escapeHtml(q.chapter) + '</span>' +
+        '<div class="flex-gap">' +
+        '<span class="pill pill-green">✔ ' + quizScore.correct + '</span>' +
+        '<span class="pill pill-red">✘ ' + quizScore.wrong + '</span>' +
+        '<button class="btn-secondary" id="btn-toggle-hard" style="padding:5px 10px; font-size:0.78rem;">' +
+        (isHard ? '⭐ ضمن الصعبة' : '☆ صعب') + '</button></div></div>' +
+        '<h3 style="margin:8px 0 14px; font-size:1.06rem;">' + escapeHtml(q.question) + '</h3>' +
+        '<div id="qcm-options-list">' +
+        q.options.map(function (opt, idx) {
+          return '<button class="option-btn" data-opt-idx="' + idx + '">' +
+            '<strong>' + letters[idx] + '.</strong><span>' + escapeHtml(opt) + '</span></button>';
+        }).join('') +
+        '</div><div id="qcm-feedback-area"></div></div>';
+
+      document.getElementById('btn-toggle-hard').addEventListener('click', function () {
+        toggleHardQuestion(q.id);
+      });
+
+      var optBtns = container.querySelectorAll('.option-btn');
+      for (var i = 0; i < optBtns.length; i++) {
+        optBtns[i].addEventListener('click', function () {
+          selectQuizAnswer(Number(this.getAttribute('data-opt-idx')));
+        });
+      }
+    }
+
+    function selectQuizAnswer(chosenIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      var q = quizQueue[quizIndex];
+      var isCorrect = chosenIdx === q.correctIndex;
+      var allBtns = document.querySelectorAll('#' + activeQuizContainerId + ' .option-btn');
+
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].disabled = true;
+        var idx = Number(allBtns[i].getAttribute('data-opt-idx'));
+        if (idx === q.correctIndex) {
+          allBtns[i].classList.add('correct');
+        } else if (idx === chosenIdx && !isCorrect) {
+          allBtns[i].classList.add('wrong');
+        }
+      }
+
+      if (isCorrect) {
+        quizScore.correct++;
+        userState.mistakesIds = userState.mistakesIds.filter(function (id) { return id !== q.id; });
+      } else {
+        quizScore.wrong++;
+        if (userState.mistakesIds.indexOf(q.id) === -1) {
+          userState.mistakesIds.push(q.id);
+        }
+      }
+      saveBacState();
+
+      document.getElementById('qcm-feedback-area').innerHTML = '<div class="feedback-box">' +
+        '<div style="font-weight:800; color:' + (isCorrect ? '#6EE7B7' : '#FCA5A5') + '; margin-bottom:6px;">' +
+        (isCorrect ? '✅ إجابة صحيحة — اخترت القاعدة المناسبة!' : '❌ إجابة غير صحيحة — راجع القاعدة المناسبة أدناه:') +
+        '</div><div style="font-size:0.92rem; color:#FDE68A;"><strong>القاعدة الصحيحة:</strong> ' +
+        escapeHtml(q.ruleText || q.options[q.correctIndex]) +
+        '</div><div style="margin-top:12px;"><button class="btn-primary" id="btn-next-q">السؤال التالي ←</button></div></div>';
+
+      document.getElementById('btn-next-q').addEventListener('click', function () {
+        quizIndex++;
+        answeredCurrent = false;
+        renderQuizQuestion();
+      });
+    }
+
+    function restartCurrentQuiz() {
+      var pool = [];
+      if (specialQuizScope === 'chapter') {
+        pool = getAllQcm().filter(function (q) { return q.subject === currentSubject && q.chapter === currentChapter; });
+      } else if (specialQuizScope === 'subject-all') {
+        pool = getAllQcm().filter(function (q) { return q.subject === currentSubject; });
+      } else if (specialQuizScope === 'mistakes') {
+        pool = getAllQcm().filter(function (q) { return userState.mistakesIds.indexOf(q.id) !== -1; });
+      } else if (specialQuizScope === 'hard') {
+        pool = getAllQcm().filter(function (q) { return userState.hardIds.indexOf(q.id) !== -1; });
+      }
+      initQuizSession(pool, activeQuizTitleLabel, activeQuizContainerId, specialQuizScope);
+    }
+
+    function toggleHardQuestion(qId) {
+      if (userState.hardIds.indexOf(qId) !== -1) {
+        userState.hardIds = userState.hardIds.filter(function (id) { return id !== qId; });
+      } else {
+        userState.hardIds.push(qId);
+      }
+      saveBacState();
+      renderQuizQuestion();
+    }
+
+    function startSubjectAllQuiz() {
+      var pool = getAllQcm().filter(function (q) { return q.subject === currentSubject; });
+      document.getElementById('special-quiz-badge').textContent = currentSubject;
+      document.getElementById('special-quiz-title').textContent = 'جميع أسئلة مادة ' + currentSubject;
+      setActiveNav('home');
+      showSection('page-special-quiz');
+      initQuizSession(pool, 'جميع أسئلة ' + currentSubject, 'special-quiz-body', 'subject-all');
+    }
+
+    function startSpecialQuiz(mode) {
+      if (mode === 'mistakes') {
+        var pool = getAllQcm().filter(function (q) { return userState.mistakesIds.indexOf(q.id) !== -1; });
+        document.getElementById('special-quiz-badge').textContent = 'مراجعة الأخطاء';
+        document.getElementById('special-quiz-title').textContent = 'الأسئلة التي أخطأت فيها سابقاً';
+        setActiveNav('review-mistakes');
+        showSection('page-special-quiz');
+        initQuizSession(pool, 'مراجعة الأخطاء', 'special-quiz-body', 'mistakes');
+      } else if (mode === 'hard') {
+        var poolH = getAllQcm().filter(function (q) { return userState.hardIds.indexOf(q.id) !== -1; });
+        document.getElementById('special-quiz-badge').textContent = 'الأسئلة الصعبة';
+        document.getElementById('special-quiz-title').textContent = 'مراجعة الأسئلة المحددة كصعبة';
+        setActiveNav('review-hard');
+        showSection('page-special-quiz');
+        initQuizSession(poolH, 'الأسئلة الصعبة', 'special-quiz-body', 'hard');
+      }
+    }
+
+    function openManagePage() {
+      setActiveNav('manage');
+      showSection('page-manage');
+      renderManageQcmList();
+    }
+
+    function addRuleFromForm() {
+      var subject = document.getElementById('new-rule-subject').value;
+      var chapter = document.getElementById('new-rule-chapter').value.trim();
+      var group = document.getElementById('new-rule-group').value.trim() || 'القواعد الأساسية';
+      var title = document.getElementById('new-rule-title').value.trim();
+      var formula = document.getElementById('new-rule-formula').value.trim();
+      var symbols = document.getElementById('new-rule-symbols').value.trim();
+      var units = document.getElementById('new-rule-units').value.trim();
+
+      if (!chapter || !formula) {
+        showManageNotice('يرجى إدخال اسم الدرس والصيغة الرياضية للقاعدة.');
+        return;
+      }
+
+      userState.customRules.push({
+        id: 'rule_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        subject: subject,
+        chapter: chapter,
+        group: group,
+        title: title,
+        formula: formula,
+        symbols: symbols,
+        units: units
+      });
+      saveBacState();
+      document.getElementById('new-rule-title').value = '';
+      document.getElementById('new-rule-formula').value = '';
+      document.getElementById('new-rule-symbols').value = '';
+      document.getElementById('new-rule-units').value = '';
+      showManageNotice('تمت إضافة القاعدة بنجاح.');
+    }
+
+    function addQcmFromForm() {
+      var subject = document.getElementById('new-qcm-subject').value;
+      var chapter = document.getElementById('new-qcm-chapter').value.trim();
+      var question = document.getElementById('new-qcm-question').value.trim();
+      var opts = [
+        document.getElementById('new-qcm-opt0').value.trim(),
+        document.getElementById('new-qcm-opt1').value.trim(),
+        document.getElementById('new-qcm-opt2').value.trim(),
+        document.getElementById('new-qcm-opt3').value.trim()
+      ];
+      var correctIndex = Number(document.getElementById('new-qcm-correct').value) || 0;
+      var ruleText = document.getElementById('new-qcm-rule').value.trim();
+
+      if (!chapter || !question || opts.some(function (o) { return !o; })) {
+        showManageNotice('يرجى إدخال الدرس والسؤال والاختيارات الأربعة.');
+        return;
+      }
+
+      userState.customQcm.push({
+        id: 'qcm_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        subject: subject,
+        chapter: chapter,
+        question: question,
+        options: opts,
+        correctIndex: correctIndex,
+        ruleText: ruleText
+      });
+      saveBacState();
+      document.getElementById('new-qcm-question').value = '';
+      ['0', '1', '2', '3'].forEach(function (i) { document.getElementById('new-qcm-opt' + i).value = ''; });
+      document.getElementById('new-qcm-rule').value = '';
+      renderManageQcmList();
+      showManageNotice('تمت إضافة السؤال بنجاح.');
+    }
+
+    function renderManageQcmList() {
+      var all = getAllQcm();
+      var box = document.getElementById('manage-qcm-list');
+      if (!all.length) {
+        box.innerHTML = '<div class="muted">لا توجد أسئلة حالياً.</div>';
+        return;
+      }
+
+      box.innerHTML = all.map(function (q) {
+        var isPendingDel = pendingDeleteId === q.id;
+        return '<div class="rule-card" data-q-id="' + escapeAttr(q.id) + '">' +
+          '<div class="flex-between"><div>' +
+          '<span class="pill">' + escapeHtml(q.subject) + ' • ' + escapeHtml(q.chapter) + '</span>' +
+          '<div style="font-weight:700; margin-top:6px;">' + escapeHtml(q.question) + '</div></div>' +
+          '<div class="flex-gap">' +
+          '<button class="btn-secondary edit-q-btn" style="padding:6px 10px; font-size:0.78rem;">تعديل</button>' +
+          '<button class="btn-red del-q-btn">' + (isPendingDel ? 'تأكيد الحذف' : 'حذف') + '</button></div></div>' +
+          '<div class="edit-q-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #243354;">' +
+          '<div style="margin-bottom:8px;"><label class="muted">نص السؤال</label>' +
+          '<input type="text" class="edit-q-input" value="' + escapeAttr(q.question) + '" /></div>' +
+          '<div style="margin-bottom:8px;"><label class="muted">القاعدة الصحيحة</label>' +
+          '<input type="text" class="edit-rule-input" value="' + escapeAttr(q.ruleText || '') + '" /></div>' +
+          '<div class="flex-gap">' +
+          '<button class="btn-primary save-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">حفظ التعديل</button>' +
+          '<button class="btn-secondary cancel-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">إلغاء</button>' +
+          '</div></div></div>';
+      }).join('');
+
+      var cards = box.querySelectorAll('.rule-card[data-q-id]');
+      for (var i = 0; i < cards.length; i++) {
+        (function (card) {
+          var qId = card.getAttribute('data-q-id');
+          var item = all.find(function (x) { return x.id === qId; });
+          var editPanel = card.querySelector('.edit-q-panel');
+
+          card.querySelector('.edit-q-btn').addEventListener('click', function () {
+            editPanel.style.display = editPanel.style.display === 'none' ? 'block' : 'none';
+          });
+
+          card.querySelector('.cancel-edit-q-btn').addEventListener('click', function () {
+            editPanel.style.display = 'none';
+          });
+
+          card.querySelector('.save-edit-q-btn').addEventListener('click', function () {
+            if (!item) return;
+            var newQ = card.querySelector('.edit-q-input').value.trim();
+            var newR = card.querySelector('.edit-rule-input').value.trim();
+            if (!newQ) {
+              showManageNotice('لا يمكن ترك نص السؤال فارغاً.');
+              return;
+            }
+            userState.customQcm = userState.customQcm.filter(function (x) { return x.id !== qId; });
+            userState.customQcm.push({
+              id: item.id,
+              subject: item.subject,
+              chapter: item.chapter,
+              question: newQ,
+              options: item.options,
+              correctIndex: item.correctIndex,
+              ruleText: newR
+            });
+            saveBacState();
+            renderManageQcmList();
+            showManageNotice('تم تحديث السؤال بنجاح.');
+          });
+
+          card.querySelector('.del-q-btn').addEventListener('click', function () {
+            if (pendingDeleteId !== qId) {
+              pendingDeleteId = qId;
+              renderManageQcmList();
+              return;
+            }
+            pendingDeleteId = null;
+            deleteItemById(qId);
+          });
+        })(cards[i]);
+      }
+    }
+
+    function deleteItemById(id) {
+      userState.customRules = userState.customRules.filter(function (x) { return x.id !== id; });
+      userState.customQcm = userState.customQcm.filter(function (x) { return x.id !== id; });
+      if (userState.deletedIds.indexOf(id) === -1) {
+        userState.deletedIds.push(id);
+      }
+      saveBacState();
+      renderManageQcmList();
+      showManageNotice('تم حذف العنصر.');
+    }
+
+    function exportBacJSON() {
+      var payload = { exportedAt: new Date().toISOString(), userState: userState };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bac-rules-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+    }
+
+    function importBacJSON(ev) {
+      var file = ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          var parsed = JSON.parse(e.target.result);
+          var incoming = parsed.userState || parsed;
+          if (incoming) {
+            userState = {
+              customRules: Array.isArray(incoming.customRules) ? incoming.customRules : [],
+              customQcm: Array.isArray(incoming.customQcm) ? incoming.customQcm : [],
+              deletedIds: Array.isArray(incoming.deletedIds) ? incoming.deletedIds : [],
+              mistakesIds: Array.isArray(incoming.mistakesIds) ? incoming.mistakesIds : [],
+              hardIds: Array.isArray(incoming.hardIds) ? incoming.hardIds : []
+            };
+            saveBacState();
+            renderManageQcmList();
+            showManageNotice('تم استيراد البيانات بنجاح.');
+          }
+        } catch (err) {
+          showManageNotice('تعذر قراءة الملف.');
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/'/g, '&#39;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    document.getElementById('brand-home-btn').addEventListener('click', goHome);
+    document.getElementById('nav-home-btn').addEventListener('click', goHome);
+    document.getElementById('nav-mistakes-btn').addEventListener('click', function () { startSpecialQuiz('mistakes'); });
+    document.getElementById('nav-hard-btn').addEventListener('click', function () { startSpecialQuiz('hard'); });
+    document.getElementById('nav-manage-btn').addEventListener('click', openManagePage);
+
+    var subjCards = document.querySelectorAll('.subject-card[data-subject]');
+    for (var s = 0; s < subjCards.length; s++) {
+      subjCards[s].addEventListener('click', function () {
+        openSubject(this.getAttribute('data-subject'));
+      });
+    }
+
+    document.getElementById('btn-subject-all-quiz').addEventListener('click', startSubjectAllQuiz);
+    document.getElementById('btn-back-home').addEventListener('click', goHome);
+    document.getElementById('btn-back-chapters').addEventListener('click', function () { openSubject(currentSubject); });
+    document.getElementById('btn-mode-rules').addEventListener('click', function () { setChapterMode('rules'); });
+    document.getElementById('btn-mode-quiz').addEventListener('click', function () { setChapterMode('quiz'); });
+    document.getElementById('btn-special-home').addEventListener('click', goHome);
+    document.getElementById('btn-export-json').addEventListener('click', exportBacJSON);
+    document.getElementById('input-import-json').addEventListener('change', importBacJSON);
+    document.getElementById('btn-add-rule').addEventListener('click', addRuleFromForm);
+    document.getElementById('btn-add-qcm').addEventListener('click', addQcmFromForm);
+
+    loadBacState();
+    updateHeaderBadges();
   </script>
 </body>
 </html>
