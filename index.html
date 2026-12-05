@@ -168,7 +168,7 @@
 
     .option-btn {
       width: 100%;
-      text-align: right;
+      text-align: left;
       background: #162038;
       border: 1px solid #243354;
       color: #F8FAFC;
@@ -352,31 +352,31 @@
             </div>
             <div>
               <label class="muted">اسم الدرس</label>
-              <input type="text" id="new-rule-chapter" placeholder="اسم الدرس" />
+              <input type="text" id="new-rule-chapter" placeholder="Nom du chapitre" />
             </div>
             <div>
               <label class="muted">المجموعة الفرعية</label>
-              <input type="text" id="new-rule-group" placeholder="مجموعة القواعد" />
+              <input type="text" id="new-rule-group" placeholder="Groupe de règles" />
             </div>
           </div>
           <div class="form-grid">
             <div>
               <label class="muted">عنوان القاعدة / متى تُستعمل</label>
-              <input type="text" id="new-rule-title" placeholder="عنوان القاعدة" />
+              <input type="text" id="new-rule-title" placeholder="Titre / Règle" />
             </div>
             <div>
               <label class="muted">الصيغة الرياضية / القانون</label>
-              <input type="text" id="new-rule-formula" dir="ltr" placeholder="القانون أو المعادلة" />
+              <input type="text" id="new-rule-formula" dir="ltr" placeholder="Formule" />
             </div>
           </div>
           <div class="form-grid">
             <div>
               <label class="muted">الرموز</label>
-              <input type="text" id="new-rule-symbols" placeholder="تعريف الرموز" />
+              <input type="text" id="new-rule-symbols" placeholder="Symboles" />
             </div>
             <div>
               <label class="muted">الوحدات</label>
-              <input type="text" id="new-rule-units" dir="ltr" placeholder="الوحدات" />
+              <input type="text" id="new-rule-units" dir="ltr" placeholder="Unités" />
             </div>
           </div>
           <button class="btn-primary" id="btn-add-rule">حفظ القاعدة</button>
@@ -395,31 +395,31 @@
             </div>
             <div>
               <label class="muted">اسم الدرس</label>
-              <input type="text" id="new-qcm-chapter" placeholder="اسم الدرس المطابق" />
+              <input type="text" id="new-qcm-chapter" placeholder="Nom du chapitre" />
             </div>
             <div>
               <label class="muted">الاختيار الصحيح</label>
               <select id="new-qcm-correct">
-                <option value="0">A — الاختيار الأول</option>
-                <option value="1">B — الاختيار الثاني</option>
-                <option value="2">C — الاختيار الثالث</option>
-                <option value="3">D — الاختيار الرابع</option>
+                <option value="0">A</option>
+                <option value="1">B</option>
+                <option value="2">C</option>
+                <option value="3">D</option>
               </select>
             </div>
           </div>
           <div style="margin-bottom:8px;">
-            <label class="muted">نص السؤال (ما القاعدة المناسبة لحل هذا السؤال؟)</label>
-            <input type="text" id="new-qcm-question" placeholder="اكتب نص السؤال..." />
+            <label class="muted">نص السؤال (بالفرنسية)</label>
+            <input type="text" id="new-qcm-question" dir="ltr" placeholder="Question..." />
           </div>
           <div class="form-grid">
-            <div><label class="muted">A</label><input type="text" id="new-qcm-opt0" /></div>
-            <div><label class="muted">B</label><input type="text" id="new-qcm-opt1" /></div>
-            <div><label class="muted">C</label><input type="text" id="new-qcm-opt2" /></div>
-            <div><label class="muted">D</label><input type="text" id="new-qcm-opt3" /></div>
+            <div><label class="muted">A</label><input type="text" id="new-qcm-opt0" dir="ltr" /></div>
+            <div><label class="muted">B</label><input type="text" id="new-qcm-opt1" dir="ltr" /></div>
+            <div><label class="muted">C</label><input type="text" id="new-qcm-opt2" dir="ltr" /></div>
+            <div><label class="muted">D</label><input type="text" id="new-qcm-opt3" dir="ltr" /></div>
           </div>
           <div style="margin-bottom:10px;">
-            <label class="muted">نص القاعدة الصحيحة (يظهر عند الإجابة أو الخطأ للحفظ)</label>
-            <input type="text" id="new-qcm-rule" placeholder="اكتب القانون / القاعدة الصحيحة بوضوح..." />
+            <label class="muted">نص القاعدة الصحيحة (بالفرنسية)</label>
+            <input type="text" id="new-qcm-rule" dir="ltr" placeholder="Règle correcte..." />
           </div>
           <button class="btn-green" id="btn-add-qcm">حفظ السؤال</button>
         </div>
@@ -436,11 +436,22 @@
     // =====================================================================
     var WEEKLY_BAC_RULES = [
       {
+        id: 'Ln3',
+        subject: 'Physique-Chimie',
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'Fonction affine',
+        title: 'Ln3',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'Ln3.jpg'
+      },
+      {
         id: 'Ln1',
         subject: 'Physique-Chimie',
         chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'قواعد الدالة التآلفية (Fonction affine)',
-        title: 'Ln1 — القاعدة المؤطرة بالأزرق',
+        group: 'Fonction affine',
+        title: 'Ln1',
         formula: '',
         symbols: '',
         units: '',
@@ -450,30 +461,19 @@
         id: 'Ln2',
         subject: 'Physique-Chimie',
         chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'قواعد الدالة التآلفية (Fonction affine)',
-        title: 'Ln2 — القاعدة المؤطرة بالبرتقالي',
+        group: 'Fonction affine',
+        title: 'Ln2',
         formula: '',
         symbols: '',
         units: '',
         image: 'Ln2.jpg'
       },
       {
-        id: 'Ln3',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'قواعد الدالة التآلفية (Fonction affine)',
-        title: 'Ln3 — قاعدة حساب الميل k',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln3.jpg'
-      },
-      {
         id: 'Ln4',
         subject: 'Physique-Chimie',
         chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'قواعد الدالة التآلفية (Fonction affine)',
-        title: 'Ln4 — المثلث في أعلى السؤال الأول',
+        group: 'Fonction affine',
+        title: 'Ln4',
         formula: '',
         symbols: '',
         units: '',
@@ -483,8 +483,8 @@
         id: 'Ln5',
         subject: 'Physique-Chimie',
         chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'قواعد الدالة التآلفية (Fonction affine)',
-        title: 'Ln5 — قاعدة عمر النصف t1/2',
+        group: 'Fonction affine',
+        title: 'Ln5',
         formula: '',
         symbols: '',
         units: '',
@@ -494,8 +494,8 @@
         id: 'Ln6',
         subject: 'Physique-Chimie',
         chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'قواعد الدالة التآلفية (Fonction affine)',
-        title: 'Ln6 — قاعدة Ln(N0) = 37,94 فوق الكادر البنفسجي',
+        group: 'Fonction affine',
+        title: 'Ln6',
         formula: '',
         symbols: '',
         units: '',
@@ -659,17 +659,17 @@
       var listEl = document.getElementById('chapters-list');
 
       if (!chapters.length) {
-        listEl.innerHTML = '<div class="muted">لا توجد دروس مضافة في هذه المادة بعد. أرسل صورة الدرس لنولّد لك الكود وتلصقه في الأسفل.</div>';
+        listEl.innerHTML = '<div class="muted">لا توجد دروس مضافة في هذه المادة بعد.</div>';
       } else {
         listEl.innerHTML = chapters.map(function (ch) {
           var rNum = getAllRules().filter(function (r) { return r.subject === subject && r.chapter === ch; }).length;
           var qNum = getAllQcm().filter(function (q) { return q.subject === subject && q.chapter === ch; }).length;
           return '<div class="chapter-item">' +
-            '<div><strong style="font-size:1.03rem;">' + escapeHtml(ch) + '</strong>' +
-            '<div class="muted" style="margin-top:3px;">' + rNum + ' قاعدة • ' + qNum + ' سؤال QCM</div></div>' +
+            '<div><strong style="font-size:1.03rem;" dir="ltr">' + escapeHtml(ch) + '</strong>' +
+            '<div class="muted" style="margin-top:3px;">' + rNum + ' قواعد • ' + qNum + ' QCM</div></div>' +
             '<div class="flex-gap">' +
-            '<button class="btn-primary open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="rules">القواعد</button>' +
-            '<button class="btn-green open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="quiz">اختبار QCM</button>' +
+            '<button class="btn-primary open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="rules">Règles</button>' +
+            '<button class="btn-green open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="quiz">QCM</button>' +
             '</div></div>';
         }).join('');
 
@@ -709,7 +709,7 @@
         rulesBox.style.display = 'none';
         quizBox.style.display = 'block';
         var items = getAllQcm().filter(function (q) { return q.subject === currentSubject && q.chapter === currentChapter; });
-        initQuizSession(items, 'اختبار الدرس: ' + currentChapter, 'ch-quiz-container', 'chapter');
+        initQuizSession(items, 'QCM : ' + currentChapter, 'ch-quiz-container', 'chapter');
       }
     }
 
@@ -718,14 +718,14 @@
       var container = document.getElementById('ch-rules-container');
 
       if (!rules.length) {
-        container.innerHTML = '<div class="card muted">لا توجد قواعد مسجلة في هذا الدرس بعد.</div>';
+        container.innerHTML = '<div class="card muted" dir="ltr">Aucune règle disponible.</div>';
         return;
       }
 
       var grouped = {};
       var groupOrder = [];
       rules.forEach(function (r) {
-        var g = r.group || 'القواعد الأساسية';
+        var g = r.group || 'Règles';
         if (!grouped[g]) {
           grouped[g] = [];
           groupOrder.push(g);
@@ -736,14 +736,14 @@
       container.innerHTML = groupOrder.map(function (groupName) {
         var list = grouped[groupName];
         return '<div class="card">' +
-          '<div class="rule-group-title" style="margin-top:0;">📌 ' + escapeHtml(groupName) + '</div>' +
+          '<div class="rule-group-title" style="margin-top:0;" dir="ltr">' + escapeHtml(groupName) + '</div>' +
           list.map(function (rule) {
             return '<div class="rule-card">' +
-              '<div style="font-weight:800; font-size:0.98rem;">' + escapeHtml(rule.title || '') + '</div>' +
+              (rule.title ? '<div style="font-weight:800; font-size:0.98rem;" dir="ltr">' + escapeHtml(rule.title) + '</div>' : '') +
               (rule.image ? '<div class="rule-image-box"><img src="' + escapeAttr(rule.image) + '" alt="' + escapeAttr(rule.title || '') + '" /></div>' : '') +
               (rule.formula ? '<div class="formula-box" dir="ltr">' + escapeHtml(rule.formula) + '</div>' : '') +
-              (rule.symbols ? '<div class="muted"><strong>الرموز:</strong> ' + escapeHtml(rule.symbols) + '</div>' : '') +
-              (rule.units ? '<div class="muted" style="margin-top:3px;"><strong>الوحدات:</strong> <span dir="ltr">' + escapeHtml(rule.units) + '</span></div>' : '') +
+              (rule.symbols ? '<div class="muted" dir="ltr">' + escapeHtml(rule.symbols) + '</div>' : '') +
+              (rule.units ? '<div class="muted" style="margin-top:3px;" dir="ltr">' + escapeHtml(rule.units) + '</div>' : '') +
               '</div>';
           }).join('') +
           '</div>';
@@ -775,19 +775,19 @@
     function renderQuizQuestion() {
       var container = document.getElementById(activeQuizContainerId);
       if (!quizQueue.length) {
-        container.innerHTML = '<div class="card" style="text-align:center;">' +
+        container.innerHTML = '<div class="card" style="text-align:center;" dir="ltr">' +
           '<h3 style="margin:0 0 6px;">' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
-          '<p class="muted">لا توجد أسئلة متاحة في هذا القسم حالياً.</p></div>';
+          '<p class="muted">Aucune question disponible.</p></div>';
         return;
       }
 
       if (quizIndex >= quizQueue.length) {
-        container.innerHTML = '<div class="card" style="text-align:center;">' +
-          '<h3 style="margin:0 0 8px;">🎉 انتهت المراجعة — ' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
+        container.innerHTML = '<div class="card" style="text-align:center;" dir="ltr">' +
+          '<h3 style="margin:0 0 8px;">' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
           '<div class="flex-gap" style="justify-content:center; margin:12px 0;">' +
-          '<span class="pill pill-green">صحيحة: ' + quizScore.correct + '</span>' +
-          '<span class="pill pill-red">خاطئة: ' + quizScore.wrong + '</span></div>' +
-          '<button class="btn-primary" id="btn-restart-quiz">🔄 إعادة الاختبار بترتيب عشوائي</button></div>';
+          '<span class="pill pill-green">Correct: ' + quizScore.correct + '</span>' +
+          '<span class="pill pill-red">Faux: ' + quizScore.wrong + '</span></div>' +
+          '<button class="btn-primary" id="btn-restart-quiz">Recommencer</button></div>';
         document.getElementById('btn-restart-quiz').addEventListener('click', restartCurrentQuiz);
         return;
       }
@@ -798,16 +798,16 @@
 
       container.innerHTML = '<div class="card">' +
         '<div class="flex-between" style="margin-bottom:10px;">' +
-        '<span class="pill">سؤال ' + (quizIndex + 1) + ' من ' + quizQueue.length + ' • ' + escapeHtml(q.chapter) + '</span>' +
+        '<span class="pill" dir="ltr">' + (quizIndex + 1) + ' / ' + quizQueue.length + ' • ' + escapeHtml(q.chapter) + '</span>' +
         '<div class="flex-gap">' +
         '<span class="pill pill-green">✔ ' + quizScore.correct + '</span>' +
         '<span class="pill pill-red">✘ ' + quizScore.wrong + '</span>' +
         '<button class="btn-secondary" id="btn-toggle-hard" style="padding:5px 10px; font-size:0.78rem;">' +
-        (isHard ? '⭐ ضمن الصعبة' : '☆ صعب') + '</button></div></div>' +
-        '<h3 style="margin:8px 0 14px; font-size:1.06rem;">' + escapeHtml(q.question) + '</h3>' +
+        (isHard ? '⭐ Difficile' : '☆ Difficile') + '</button></div></div>' +
+        '<h3 style="margin:8px 0 14px; font-size:1.06rem;" dir="ltr">' + escapeHtml(q.question) + '</h3>' +
         '<div id="qcm-options-list">' +
         q.options.map(function (opt, idx) {
-          return '<button class="option-btn" data-opt-idx="' + idx + '">' +
+          return '<button class="option-btn" data-opt-idx="' + idx + '" dir="ltr">' +
             '<strong>' + letters[idx] + '.</strong><span>' + escapeHtml(opt) + '</span></button>';
         }).join('') +
         '</div><div id="qcm-feedback-area"></div></div>';
@@ -853,12 +853,12 @@
       }
       saveBacState();
 
-      document.getElementById('qcm-feedback-area').innerHTML = '<div class="feedback-box">' +
+      document.getElementById('qcm-feedback-area').innerHTML = '<div class="feedback-box" dir="ltr">' +
         '<div style="font-weight:800; color:' + (isCorrect ? '#6EE7B7' : '#FCA5A5') + '; margin-bottom:6px;">' +
-        (isCorrect ? '✅ إجابة صحيحة — اخترت القاعدة المناسبة!' : '❌ إجابة غير صحيحة — راجع القاعدة المناسبة أدناه:') +
-        '</div><div style="font-size:0.92rem; color:#FDE68A;"><strong>القاعدة الصحيحة:</strong> ' +
+        (isCorrect ? 'Correct' : 'Incorrect') +
+        '</div><div style="font-size:0.92rem; color:#FDE68A;"><strong>Règle :</strong> ' +
         escapeHtml(q.ruleText || q.options[q.correctIndex]) +
-        '</div><div style="margin-top:12px;"><button class="btn-primary" id="btn-next-q">السؤال التالي ←</button></div></div>';
+        '</div><div style="margin-top:12px;"><button class="btn-primary" id="btn-next-q">Suivant →</button></div></div>';
 
       document.getElementById('btn-next-q').addEventListener('click', function () {
         quizIndex++;
@@ -894,27 +894,27 @@
     function startSubjectAllQuiz() {
       var pool = getAllQcm().filter(function (q) { return q.subject === currentSubject; });
       document.getElementById('special-quiz-badge').textContent = currentSubject;
-      document.getElementById('special-quiz-title').textContent = 'جميع أسئلة مادة ' + currentSubject;
+      document.getElementById('special-quiz-title').textContent = 'QCM — ' + currentSubject;
       setActiveNav('home');
       showSection('page-special-quiz');
-      initQuizSession(pool, 'جميع أسئلة ' + currentSubject, 'special-quiz-body', 'subject-all');
+      initQuizSession(pool, 'QCM — ' + currentSubject, 'special-quiz-body', 'subject-all');
     }
 
     function startSpecialQuiz(mode) {
       if (mode === 'mistakes') {
         var pool = getAllQcm().filter(function (q) { return userState.mistakesIds.indexOf(q.id) !== -1; });
-        document.getElementById('special-quiz-badge').textContent = 'مراجعة الأخطاء';
-        document.getElementById('special-quiz-title').textContent = 'الأسئلة التي أخطأت فيها سابقاً';
+        document.getElementById('special-quiz-badge').textContent = 'Erreurs';
+        document.getElementById('special-quiz-title').textContent = 'Questions avec erreurs';
         setActiveNav('review-mistakes');
         showSection('page-special-quiz');
-        initQuizSession(pool, 'مراجعة الأخطاء', 'special-quiz-body', 'mistakes');
+        initQuizSession(pool, 'Questions avec erreurs', 'special-quiz-body', 'mistakes');
       } else if (mode === 'hard') {
         var poolH = getAllQcm().filter(function (q) { return userState.hardIds.indexOf(q.id) !== -1; });
-        document.getElementById('special-quiz-badge').textContent = 'الأسئلة الصعبة';
-        document.getElementById('special-quiz-title').textContent = 'مراجعة الأسئلة المحددة كصعبة';
+        document.getElementById('special-quiz-badge').textContent = 'Difficiles';
+        document.getElementById('special-quiz-title').textContent = 'Questions difficiles';
         setActiveNav('review-hard');
         showSection('page-special-quiz');
-        initQuizSession(poolH, 'الأسئلة الصعبة', 'special-quiz-body', 'hard');
+        initQuizSession(poolH, 'Questions difficiles', 'special-quiz-body', 'hard');
       }
     }
 
@@ -927,7 +927,7 @@
     function addRuleFromForm() {
       var subject = document.getElementById('new-rule-subject').value;
       var chapter = document.getElementById('new-rule-chapter').value.trim();
-      var group = document.getElementById('new-rule-group').value.trim() || 'القواعد الأساسية';
+      var group = document.getElementById('new-rule-group').value.trim() || 'Règles';
       var title = document.getElementById('new-rule-title').value.trim();
       var formula = document.getElementById('new-rule-formula').value.trim();
       var symbols = document.getElementById('new-rule-symbols').value.trim();
@@ -1003,16 +1003,16 @@
         var isPendingDel = pendingDeleteId === q.id;
         return '<div class="rule-card" data-q-id="' + escapeAttr(q.id) + '">' +
           '<div class="flex-between"><div>' +
-          '<span class="pill">' + escapeHtml(q.subject) + ' • ' + escapeHtml(q.chapter) + '</span>' +
-          '<div style="font-weight:700; margin-top:6px;">' + escapeHtml(q.question) + '</div></div>' +
+          '<span class="pill" dir="ltr">' + escapeHtml(q.subject) + ' • ' + escapeHtml(q.chapter) + '</span>' +
+          '<div style="font-weight:700; margin-top:6px;" dir="ltr">' + escapeHtml(q.question) + '</div></div>' +
           '<div class="flex-gap">' +
           '<button class="btn-secondary edit-q-btn" style="padding:6px 10px; font-size:0.78rem;">تعديل</button>' +
           '<button class="btn-red del-q-btn">' + (isPendingDel ? 'تأكيد الحذف' : 'حذف') + '</button></div></div>' +
           '<div class="edit-q-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #243354;">' +
-          '<div style="margin-bottom:8px;"><label class="muted">نص السؤال</label>' +
-          '<input type="text" class="edit-q-input" value="' + escapeAttr(q.question) + '" /></div>' +
-          '<div style="margin-bottom:8px;"><label class="muted">القاعدة الصحيحة</label>' +
-          '<input type="text" class="edit-rule-input" value="' + escapeAttr(q.ruleText || '') + '" /></div>' +
+          '<div style="margin-bottom:8px;"><label class="muted">Question</label>' +
+          '<input type="text" class="edit-q-input" dir="ltr" value="' + escapeAttr(q.question) + '" /></div>' +
+          '<div style="margin-bottom:8px;"><label class="muted">Règle</label>' +
+          '<input type="text" class="edit-rule-input" dir="ltr" value="' + escapeAttr(q.ruleText || '') + '" /></div>' +
           '<div class="flex-gap">' +
           '<button class="btn-primary save-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">حفظ التعديل</button>' +
           '<button class="btn-secondary cancel-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">إلغاء</button>' +
@@ -1039,7 +1039,7 @@
             var newQ = card.querySelector('.edit-q-input').value.trim();
             var newR = card.querySelector('.edit-rule-input').value.trim();
             if (!newQ) {
-              showManageNotice('لا يمكن ترك نص السؤال فارغاً.');
+              showManageNotice('يرجى إدخال نص السؤال.');
               return;
             }
             userState.customQcm = userState.customQcm.filter(function (x) { return x.id !== qId; });
