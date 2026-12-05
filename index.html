@@ -138,6 +138,20 @@
       overflow-x: auto;
     }
 
+    .rule-image-box {
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .rule-image-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+      border: 1px solid #2A3D66;
+    }
+
     .pill {
       display: inline-block;
       background: #0B1222;
@@ -240,19 +254,19 @@
           <div class="subject-card" data-subject="Physique-Chimie">
             <span class="pill pill-amber">الفيزياء والكيمياء</span>
             <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">Physique-Chimie</h2>
-            <div class="muted" id="meta-Physique-Chimie">1 دروس • 7 قاعدة • 8 سؤال QCM</div>
+            <div class="muted" id="meta-Physique-Chimie"></div>
           </div>
 
           <div class="subject-card" data-subject="Mathématiques">
             <span class="pill" style="border-color:#60A5FA; color:#93C5FD;">الرياضيات</span>
             <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">Mathématiques</h2>
-            <div class="muted" id="meta-Mathématiques">0 دروس • 0 قاعدة • 0 سؤال QCM</div>
+            <div class="muted" id="meta-Mathématiques"></div>
           </div>
 
           <div class="subject-card" data-subject="SVT">
             <span class="pill pill-green">علوم الحياة والأرض</span>
             <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">SVT</h2>
-            <div class="muted" id="meta-SVT">0 دروس • 0 قاعدة • 0 سؤال QCM</div>
+            <div class="muted" id="meta-SVT"></div>
           </div>
         </div>
       </div>
@@ -422,191 +436,74 @@
     // =====================================================================
     var WEEKLY_BAC_RULES = [
       {
-        id: 'rule_dec_math_1',
+        id: 'ln1',
         subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'علاقات رياضية (Ln و Exponentielle)',
-        title: 'قيم أساسية وعلاقة اللوغاريتم النيبيري مع الأسية',
-        formula: 'Ln(1) = 0 , Ln(2) ≈ 0.693 , Ln(e^x) = x , Ln(e^{-λt}) = -λt',
-        symbols: 'Ln: اللوغاريتم النيبيري، e: الأساس النيبيري، λ: ثابتة النشاط الإشعاعي، t: الزمن',
-        units: 'بدون وحدة (λt بدون وحدة)'
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'قواعد الدالة التآلفية (Fonction affine)',
+        title: 'ln1 — القاعدة المؤطرة بالأزرق',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'ln1.jpg'
       },
       {
-        id: 'rule_dec_math_2',
+        id: 'ln2',
         subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'علاقات رياضية (Ln و Exponentielle)',
-        title: 'خصائص الجداء والخارج والقوى في Ln',
-        formula: 'Ln(a × b) = Ln(a) + Ln(b) , Ln(a/b) = Ln(a) - Ln(b) = -Ln(b/a) , Ln(a^n) = n·Ln(a)',
-        symbols: 'a, b: أعداد موجبة قطعا، n: عدد حقيقي',
-        units: 'بدون وحدة'
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'قواعد الدالة التآلفية (Fonction affine)',
+        title: 'ln2 — القاعدة المؤطرة بالبرتقالي',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'ln2.jpg'
       },
       {
-        id: 'rule_dec_law_1',
+        id: 'ln3',
         subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'قانون التناقص الإشعاعي واستثمار المنحنيات',
-        title: 'قانون التناقص الإشعاعي بدلالة عدد النوى والنشاط الإشعاعي',
-        formula: 'N(t) = N₀ · e^{-λt}   و   a(t) = a₀ · e^{-λt}',
-        symbols: 'N(t): عدد النوى المتبقية عند اللحظة t، N₀: عدد النوى البدئي عند t=0، a(t): النشاط الإشعاعي عند t، a₀: النشاط البدئي',
-        units: 'N و N₀: بدون وحدة (عدد نوى)؛ a و a₀: Bq'
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'قواعد الدالة التآلفية (Fonction affine)',
+        title: 'ln3 — قاعدة حساب الميل k',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'ln3.jpg'
       },
       {
-        id: 'rule_dec_law_2',
+        id: 'ln4',
         subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'قانون التناقص الإشعاعي واستثمار المنحنيات',
-        title: 'الصيغة الخطية لـ Ln(N) بدلالة الزمن t (دالة تآلفية)',
-        formula: 'Ln(N) = -λt + Ln(N₀)   مقارنة مع   y = k·t + b',
-        symbols: 'k = -λ: معامل التوجيه (الميل)، b = Ln(N₀): الأرتوب عند الأصل',
-        units: 'λ: s⁻¹ أو h⁻¹ أو jour⁻¹'
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'قواعد الدالة التآلفية (Fonction affine)',
+        title: 'ln4 — المثلث في أعلى السؤال الأول',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'ln4.jpg'
       },
       {
-        id: 'rule_dec_law_3',
+        id: 'ln5',
         subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'قانون التناقص الإشعاعي واستثمار المنحنيات',
-        title: 'الصيغة الخطية لـ Ln(N₀/N) بدلالة الزمن t (دالة خطية)',
-        formula: 'Ln(N₀ / N) = λt   مقارنة مع   y = k·t',
-        symbols: 'k = λ: معامل التوجيه (الميل) للدالة الخطية',
-        units: 'λ: s⁻¹ أو h⁻¹ أو jour⁻¹'
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'قواعد الدالة التآلفية (Fonction affine)',
+        title: 'ln5 — قاعدة عمر النصف t1/2',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'ln5.jpg'
       },
       {
-        id: 'rule_dec_t12_1',
+        id: 'ln6',
         subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'عمر النصف t1/2 والتأريخ (Datation)',
-        title: 'علاقة عمر النصف t1/2 بثابتة النشاط الإشعاعي λ',
-        formula: 't₁/₂ = Ln(2) / λ   و   λ = Ln(2) / t₁/₂',
-        symbols: 't₁/₂: عمر النصف، λ: ثابتة النشاط الإشعاعي',
-        units: 't₁/₂ و 1/λ بنفس وحدة الزمن (s، h، jour، an)'
-      },
-      {
-        id: 'rule_dec_datation_1',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        group: 'عمر النصف t1/2 والتأريخ (Datation)',
-        title: 'حساب الزمن / العمر / اللحظة t (Datation) بدلالة N أو a',
-        formula: 't = (1 / λ) · Ln(N₀ / N) = (t₁/₂ / Ln(2)) · Ln(N₀ / N) = (t₁/₂ / Ln(2)) · Ln(a₀ / a)',
-        symbols: 't: العمر أو المدة أو اللحظة، N₀/N و a₀/a: نسب النوى أو النشاط الإشعاعي',
-        units: 't بنفس وحدة λ⁻¹ أو t₁/₂'
+        chapter: 'Décroissance radioactive — Fonction affine',
+        group: 'قواعد الدالة التآلفية (Fonction affine)',
+        title: 'ln6 — قاعدة Ln(N0) = 37,94 فوق الكادر البنفسجي',
+        formula: '',
+        symbols: '',
+        units: '',
+        image: 'ln6.jpg'
       }
     ];
 
-    var WEEKLY_BAC_QCM = [
-      {
-        id: 'qcm_dec_1',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'ما القاعدة الصحيحة لكتابة Ln(N) بدلالة الزمن t انطلاقاً من قانون التناقص الإشعاعي؟',
-        options: [
-          'Ln(N) = -λt + Ln(N₀)',
-          'Ln(N) = λt + Ln(N₀)',
-          'Ln(N) = -λt - Ln(N₀)',
-          'Ln(N) = Ln(N₀) / (λt)'
-        ],
-        correctIndex: 0,
-        ruleText: 'N(t) = N₀·e^{-λt} ⇒ Ln(N) = Ln(e^{-λt}) + Ln(N₀) = -λt + Ln(N₀)'
-      },
-      {
-        id: 'qcm_dec_2',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'إذا كان منحنى Ln(N) = f(t) دالة تآلفية ميلها k، فما العلاقة الصحيحة لتحديد λ؟',
-        options: [
-          'λ = k',
-          'λ = -k',
-          'λ = 1 / k',
-          'λ = e^k'
-        ],
-        correctIndex: 1,
-        ruleText: 'بمقارنة Ln(N) = -λt + Ln(N₀) مع y = k·t + b نجد k = -λ أي λ = -k'
-      },
-      {
-        id: 'qcm_dec_3',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'إذا كان منحنى Ln(N₀/N) = f(t) دالة خطية معامل توجيهها k، فما قيمة λ؟',
-        options: [
-          'λ = -k',
-          'λ = k',
-          'λ = Ln(2) / k',
-          'λ = k / Ln(2)'
-        ],
-        correctIndex: 1,
-        ruleText: 'من N(t) = N₀·e^{-λt} نحصل على Ln(N₀/N) = λt، وبمقارنتها مع y = k·t نجد λ = k'
-      },
-      {
-        id: 'qcm_dec_4',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'ما العلاقة الصحيحة لحساب عمر النصف t₁/₂ انطلاقاً من ثابتة النشاط الإشعاعي λ؟',
-        options: [
-          't₁/₂ = λ / Ln(2)',
-          't₁/₂ = Ln(2) / λ',
-          't₁/₂ = Ln(λ) / 2',
-          't₁/₂ = 2 / λ'
-        ],
-        correctIndex: 1,
-        ruleText: 't₁/₂ = Ln(2) / λ (مع الحرص على توافق الوحدات)'
-      },
-      {
-        id: 'qcm_dec_5',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'ما الصيغة الصحيحة لحساب المدة أو العمر t (Datation) بدلالة t₁/₂ ونسبة النشاط a₀/a؟',
-        options: [
-          't = (Ln(2) / t₁/₂) × Ln(a₀ / a)',
-          't = (t₁/₂ / Ln(2)) × Ln(a / a₀)',
-          't = (t₁/₂ / Ln(2)) × Ln(a₀ / a)',
-          't = t₁/₂ × Ln(2) × Ln(a₀ / a)'
-        ],
-        correctIndex: 2,
-        ruleText: 'λt = Ln(a₀/a) مع λ = Ln(2)/t₁/₂ ⇒ t = (t₁/₂ / Ln(2)) × Ln(a₀/a)'
-      },
-      {
-        id: 'qcm_dec_6',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'ما القاعدة الصحيحة لتبسيط Ln(a/b)؟',
-        options: [
-          'Ln(a/b) = Ln(a) + Ln(b)',
-          'Ln(a/b) = Ln(a) - Ln(b) = -Ln(b/a)',
-          'Ln(a/b) = Ln(a) × Ln(b)',
-          'Ln(a/b) = Ln(b) - Ln(a)'
-        ],
-        correctIndex: 1,
-        ruleText: 'Ln(a/b) = Ln(a) - Ln(b) وتساوي أيضاً -Ln(b/a)'
-      },
-      {
-        id: 'qcm_dec_7',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'ما القاعدة الصحيحة لحساب Ln(e^{-λt})؟',
-        options: [
-          'Ln(e^{-λt}) = λt',
-          'Ln(e^{-λt}) = -λt',
-          'Ln(e^{-λt}) = e^{-λt}',
-          'Ln(e^{-λt}) = -Ln(λt)'
-        ],
-        correctIndex: 1,
-        ruleText: 'بما أن Ln(e^x) = x فإن Ln(e^{-λt}) = -λt'
-      },
-      {
-        id: 'qcm_dec_8',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive',
-        question: 'إذا كان Ln(N₀) = 37.94 مبيانياً عند t = 0، فكيف نستنتج N₀؟',
-        options: [
-          'N₀ = Ln(37.94)',
-          'N₀ = 37.94 × e',
-          'N₀ = e^{37.94}',
-          'N₀ = 37.94 / Ln(2)'
-        ],
-        correctIndex: 2,
-        ruleText: 'Ln(N₀) = 37.94 ⇒ N₀ = e^{37.94}'
-      }
-    ];
+    var WEEKLY_BAC_QCM = [];
     // =====================================================================
     // 👆 نهاية مكان الإضافة الأسبوعية 👆
     // =====================================================================
@@ -843,7 +740,8 @@
           list.map(function (rule) {
             return '<div class="rule-card">' +
               '<div style="font-weight:800; font-size:0.98rem;">' + escapeHtml(rule.title || '') + '</div>' +
-              '<div class="formula-box" dir="ltr">' + escapeHtml(rule.formula || '') + '</div>' +
+              (rule.image ? '<div class="rule-image-box"><img src="' + escapeAttr(rule.image) + '" alt="' + escapeAttr(rule.title || '') + '" /></div>' : '') +
+              (rule.formula ? '<div class="formula-box" dir="ltr">' + escapeHtml(rule.formula) + '</div>' : '') +
               (rule.symbols ? '<div class="muted"><strong>الرموز:</strong> ' + escapeHtml(rule.symbols) + '</div>' : '') +
               (rule.units ? '<div class="muted" style="margin-top:3px;"><strong>الوحدات:</strong> <span dir="ltr">' + escapeHtml(rule.units) + '</span></div>' : '') +
               '</div>';
@@ -1035,8 +933,8 @@
       var symbols = document.getElementById('new-rule-symbols').value.trim();
       var units = document.getElementById('new-rule-units').value.trim();
 
-      if (!chapter || !formula) {
-        showManageNotice('يرجى إدخال اسم الدرس والصيغة الرياضية للقاعدة.');
+      if (!chapter || (!formula && !title)) {
+        showManageNotice('يرجى إدخال اسم الدرس وعنوان القاعدة أو صيغتها.');
         return;
       }
 
