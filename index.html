@@ -3,48 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAC Rules — مراجعة قواعد وقوانين البكالوريا</title>
+  <title>BAC — مراجعة الدروس والقواعد</title>
   <style>
     :root {
       --bg: #070B14;
       --card: #0F172A;
-      --sub: #162038;
+      --sub: #131D35;
       --border: #243354;
-      --primary: #2563EB;
-      --primary-hover: #1D4ED8;
-      --green: #10B981;
-      --red: #EF4444;
-      --amber: #F59E0B;
       --text: #F8FAFC;
       --muted: #94A3B8;
+
+      /* نظام الألوان الثابت للحفظ */
+      --donnees-bg: rgba(168, 85, 247, 0.14);
+      --donnees-border: #C084FC;
+      --donnees-text: #F3E8FF;
+
+      --q-bg: rgba(56, 189, 248, 0.12);
+      --q-border: #38BDF8;
+      --q-text: #7DD3FC;
+
+      --rule-bg: rgba(250, 204, 21, 0.14);
+      --rule-border: #FACC15;
+      --rule-text: #FEF08A;
+
+      --apply-bg: rgba(52, 211, 153, 0.10);
+      --apply-border: #34D399;
+      --apply-text: #6EE7B7;
+
+      --warn-bg: rgba(251, 113, 133, 0.12);
+      --warn-border: #FB7185;
+      --warn-text: #FDA4AF;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background-color: #070B14;
-      color: #F8FAFC;
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.55;
+      line-height: 1.75;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: #0F172A;
-      border-bottom: 1px solid #243354;
-      padding: 12px 16px;
+      background: #0B1222;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
     }
 
     .header-inner {
-      max-width: 1040px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -60,1147 +76,777 @@
     .brand-badge {
       background: linear-gradient(135deg, #2563EB, #06B6D4);
       color: #fff;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 10px;
       font-size: 0.85rem;
-      font-weight: 900;
     }
 
-    .nav-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    button, select, input, textarea { font-family: inherit; }
-    button { border: none; border-radius: 10px; cursor: pointer; font-weight: 700; transition: 0.16s ease; }
+    button, input, textarea { font-family: inherit; }
+    button { border: none; border-radius: 12px; cursor: pointer; font-weight: 700; transition: 0.15s ease; }
     button:active { transform: scale(0.98); }
 
-    .nav-btn { background: transparent; color: #94A3B8; padding: 8px 12px; font-size: 0.85rem; }
-    .nav-btn.active, .nav-btn:hover { background: #2563EB; color: #fff; }
+    .btn-primary { background: #2563EB; color: #fff; padding: 11px 18px; font-size: 0.92rem; }
+    .btn-green { background: #10B981; color: #052E16; padding: 11px 18px; font-size: 0.92rem; }
+    .btn-secondary { background: #162038; border: 1px solid var(--border); color: var(--text); padding: 10px 15px; font-size: 0.88rem; }
 
-    .btn-primary { background: #2563EB; color: #fff; padding: 10px 15px; font-size: 0.88rem; }
-    .btn-green { background: #10B981; color: #052E16; padding: 10px 15px; font-size: 0.88rem; }
-    .btn-amber { background: #F59E0B; color: #1C1917; padding: 9px 14px; font-size: 0.85rem; }
-    .btn-red { background: rgba(239, 68, 68, 0.15); border: 1px solid #EF4444; color: #FCA5A5; padding: 7px 11px; font-size: 0.8rem; }
-    .btn-secondary { background: #162038; border: 1px solid #243354; color: #F8FAFC; padding: 9px 14px; font-size: 0.85rem; }
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
 
-    main { max-width: 1040px; margin: 0 auto; padding: 18px 16px 48px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    .card {
-      background: #0F172A;
-      border: 1px solid #243354;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
+    /* دليل الألوان */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.84rem;
     }
 
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    /* الشبكة الخماسية للمواد */
     .subjects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
+      gap: 16px;
+      margin-top: 16px;
     }
 
     .subject-card {
-      background: #162038;
-      border: 1px solid #243354;
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
       cursor: pointer;
     }
 
-    .subject-card:hover { border-color: #2563EB; }
+    .subject-card:hover { border-color: #38BDF8; }
 
-    .chapter-item {
-      background: #162038;
-      border: 1px solid #243354;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+    .subject-num {
+      display: inline-block;
+      background: #1E293B;
+      color: #93C5FD;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .lesson-item {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    .rule-group-title { margin: 16px 0 8px; font-size: 1rem; color: #93C5FD; font-weight: 800; }
-    .rule-card { background: #162038; border: 1px solid #243354; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    /* المعطيات الكبيرة في الأعلى */
+    .donnees-box {
+      background: var(--donnees-bg);
+      border: 2px solid var(--donnees-border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
 
-    .formula-box {
-      background: #080D18;
-      border: 1px solid #2A3D66;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin: 8px 0;
+    .donnees-title {
+      color: var(--donnees-border);
       font-size: 1.05rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .donnees-line {
+      font-size: 1.28rem;
       font-weight: 800;
-      color: #FDE68A;
-      text-align: center;
-      overflow-x: auto;
-    }
-
-    .rule-image-box {
-      margin: 10px 0;
-      text-align: center;
-    }
-
-    .rule-image-box img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 10px;
-      display: block;
-      margin: 0 auto;
-      border: 1px solid #2A3D66;
-    }
-
-    .pill {
-      display: inline-block;
-      background: #0B1222;
-      border: 1px solid #243354;
-      color: #CBD5E1;
-      font-size: 0.76rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .pill-green { background: rgba(16, 185, 129, 0.15); border-color: #10B981; color: #6EE7B7; }
-    .pill-red { background: rgba(239, 68, 68, 0.15); border-color: #EF4444; color: #FCA5A5; }
-    .pill-amber { background: rgba(245, 158, 11, 0.15); border-color: #F59E0B; color: #FCD34D; }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      background: #162038;
-      border: 1px solid #243354;
-      color: #F8FAFC;
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-bottom: 9px;
-      font-size: 0.92rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .option-btn.correct { border-color: #10B981; background: rgba(16, 185, 129, 0.18); color: #ECFDF5; }
-    .option-btn.wrong { border-color: #EF4444; background: rgba(239, 68, 68, 0.18); color: #FEF2F2; }
-
-    .feedback-box {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #243354;
-      background: #090F1D;
-    }
-
-    .notice-banner {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      background: rgba(37, 99, 235, 0.14);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #DBEAFE;
-      display: none;
-    }
-
-    .notice-banner.show { display: block; }
-
-    input, select, textarea {
-      width: 100%;
-      background: #090F1D;
-      border: 1px solid #2A3A5E;
-      color: #F8FAFC;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
+      color: var(--donnees-text);
       margin-bottom: 10px;
+      line-height: 1.8;
     }
 
-    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .muted { color: #94A3B8; font-size: 0.86rem; }
+    /* بطاقة كل سؤال بمساحة واسعة */
+    .q-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 26px;
+    }
+
+    .question-banner {
+      background: var(--q-bg);
+      border-right: 5px solid var(--q-border);
+      border-left: 5px solid var(--q-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      color: var(--q-text);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .rule-highlight {
+      background: var(--rule-bg);
+      border: 2px solid var(--rule-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      color: var(--rule-text);
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .apply-underline {
+      background: var(--apply-bg);
+      border-bottom: 3px solid var(--apply-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--apply-text);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .warn-underline {
+      background: var(--warn-bg);
+      border-bottom: 3px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--warn-text);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .steps-list {
+      margin: 14px 0;
+      padding: 14px 18px;
+      background: #090F1D;
+      border-radius: 12px;
+      border: 1px solid #1E2D4A;
+    }
+
+    .step-line {
+      margin-bottom: 12px;
+      font-size: 1.03rem;
+      color: #E2E8F0;
+    }
+
+    .step-line:last-child { margin-bottom: 0; }
+
+    .result-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #0B162C;
+      border: 1px dashed #60A5FA;
+      color: #BFDBFE;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .section-divider {
+      margin: 30px 0 18px;
+      padding: 10px 16px;
+      background: #16223B;
+      border-radius: 12px;
+      color: #FDE68A;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    /* وضع الاختبار */
+    textarea, input[type="text"] {
+      width: 100%;
+      background: #080D18;
+      border: 1px solid #2D4066;
+      color: #F8FAFC;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .flex-gap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="header-inner">
-      <div class="brand" id="brand-home-btn">
-        <span class="brand-badge">BAC RULES</span>
-        <span>مراجعة القواعد والقوانين</span>
+      <div class="brand" id="home-brand-btn">
+        <span class="brand-badge">BAC 2026</span>
+        <span>منصة المراجعة والتمارين</span>
       </div>
-      <div class="nav-group">
-        <button class="nav-btn active" data-nav="home" id="nav-home-btn">🏠 المواد</button>
-        <button class="nav-btn" data-nav="review-mistakes" id="nav-mistakes-btn">❌ الأخطاء (<span id="count-mistakes">0</span>)</button>
-        <button class="nav-btn" data-nav="review-hard" id="nav-hard-btn">⭐ الصعبة (<span id="count-hard">0</span>)</button>
-        <button class="nav-btn" data-nav="manage" id="nav-manage-btn">⚙️ إدارة المحتوى</button>
-      </div>
+      <button class="btn-secondary" id="home-nav-btn">🏠 المواد الخمس</button>
     </div>
   </header>
 
   <main>
+    <!-- دليل الألوان الثابت -->
+    <div class="legend-bar">
+      <span class="legend-item" style="background:var(--donnees-bg); color:var(--donnees-text); border:1px solid var(--donnees-border);">🟣 المعطيات (Données)</span>
+      <span class="legend-item" style="background:var(--q-bg); color:var(--q-text); border:1px solid var(--q-border);">🔵 السؤال (Question)</span>
+      <span class="legend-item" style="background:var(--rule-bg); color:var(--rule-text); border:1px solid var(--rule-border);">🟡 القاعدة (Règle)</span>
+      <span class="legend-item" style="background:var(--apply-bg); color:var(--apply-text); border-bottom:3px solid var(--apply-border);">🟢 صياغة / تطبيق ضروري</span>
+      <span class="legend-item" style="background:var(--warn-bg); color:var(--warn-text); border-bottom:3px solid var(--warn-border);">🔴 تنبيه ما يتنساش</span>
+    </div>
+
+    <!-- الصفحة 1: الواجهة الرئيسية المقسمة لـ 5 خانات -->
     <section id="page-home" class="page active">
       <div class="card">
-        <h1 style="margin:0 0 6px; font-size:1.35rem;">اختر المادة للمراجعة</h1>
-        <p class="muted" style="margin:0;">تركيز مباشر على حفظ القواعد والرموز والوحدات، والتدرب على اختيار القاعدة المناسبة لكل سؤال.</p>
+        <h1 style="margin:0 0 6px; font-size:1.35rem;">اختر المادة</h1>
+        <p class="muted" style="margin:0;">الواجهة مقسمة لخمس مواد. اضغط على المادة باش تشوف الدروس المسجلة أو تدخل للاختبار.</p>
 
         <div class="subjects-grid">
-          <div class="subject-card" data-subject="Physique-Chimie">
-            <span class="pill pill-amber">الفيزياء والكيمياء</span>
-            <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">Physique-Chimie</h2>
-            <div class="muted" id="meta-Physique-Chimie"></div>
+          <div class="subject-card" data-subject="Mathématiques">
+            <span class="subject-num">1 • الرياضيات</span>
+            <h2 style="margin:4px 0 6px;" dir="ltr">Mathématiques</h2>
+            <div class="muted" id="count-Mathématiques"></div>
           </div>
 
-          <div class="subject-card" data-subject="Mathématiques">
-            <span class="pill" style="border-color:#60A5FA; color:#93C5FD;">الرياضيات</span>
-            <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">Mathématiques</h2>
-            <div class="muted" id="meta-Mathématiques"></div>
+          <div class="subject-card" data-subject="Physique-Chimie">
+            <span class="subject-num">2 • الفيزياء والكيمياء</span>
+            <h2 style="margin:4px 0 6px;" dir="ltr">Physique-Chimie</h2>
+            <div class="muted" id="count-Physique-Chimie"></div>
           </div>
 
           <div class="subject-card" data-subject="SVT">
-            <span class="pill pill-green">علوم الحياة والأرض</span>
-            <h2 style="margin:10px 0 4px; font-size:1.25rem;" dir="ltr">SVT</h2>
-            <div class="muted" id="meta-SVT"></div>
+            <span class="subject-num">3 • علوم الحياة والأرض</span>
+            <h2 style="margin:4px 0 6px;" dir="ltr">SVT</h2>
+            <div class="muted" id="count-SVT"></div>
+          </div>
+
+          <div class="subject-card" data-subject="Philosophie">
+            <span class="subject-num">4 • الفلسفة</span>
+            <h2 style="margin:4px 0 6px;">Philosophie — الفلسفة</h2>
+            <div class="muted" id="count-Philosophie"></div>
+          </div>
+
+          <div class="subject-card" data-subject="Anglais">
+            <span class="subject-num">5 • الإنجليزية</span>
+            <h2 style="margin:4px 0 6px;" dir="ltr">Anglais — English</h2>
+            <div class="muted" id="count-Anglais"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="page-chapters" class="page">
+    <!-- الصفحة 2: دروس المادة -->
+    <section id="page-subject" class="page">
       <div class="card">
-        <div class="flex-between" style="margin-bottom:12px;">
+        <div class="flex-between" style="margin-bottom:16px;">
           <div>
-            <span class="pill" id="chapters-subject-badge"></span>
-            <h2 style="margin:6px 0 0; font-size:1.25rem;" id="chapters-subject-title"></h2>
+            <h2 style="margin:0;" id="subject-page-title"></h2>
+            <div class="muted">اختر الدرس للمراجعة أو اضغط على زر الاختبار</div>
           </div>
-          <div class="flex-gap">
-            <button class="btn-amber" id="btn-subject-all-quiz">📝 اختبار جميع أسئلة المادة</button>
-            <button class="btn-secondary" id="btn-back-home">← الرجوع للمواد</button>
-          </div>
+          <button class="btn-secondary" id="btn-back-subjects">← الرجوع للمواد</button>
         </div>
-        <div id="chapters-list"></div>
+        <div id="subject-lessons-list"></div>
       </div>
     </section>
 
-    <section id="page-chapter" class="page">
-      <div class="card">
-        <div class="flex-between">
-          <div>
-            <span class="pill" id="ch-breadcrumb"></span>
-            <h2 style="margin:6px 0 2px; font-size:1.25rem;" id="ch-title"></h2>
-          </div>
-          <button class="btn-secondary" id="btn-back-chapters">← قائمة الدروس</button>
-        </div>
-
-        <div class="flex-gap" style="margin-top:14px;">
-          <button class="btn-primary" id="btn-mode-rules">📐 القواعد والقوانين (Rules)</button>
-          <button class="btn-green" id="btn-mode-quiz">🎯 التدرب على اختيار القاعدة (QCM)</button>
-        </div>
-      </div>
-
-      <div id="ch-rules-container"></div>
-      <div id="ch-quiz-container" style="display:none;"></div>
-    </section>
-
-    <section id="page-special-quiz" class="page">
+    <!-- الصفحة 3: عرض الدرس المنظم بالألوان والمساحات -->
+    <section id="page-lesson" class="page">
       <div class="card">
         <div class="flex-between">
           <div>
-            <span class="pill pill-amber" id="special-quiz-badge">وضع مراجعة</span>
-            <h2 style="margin:6px 0 0; font-size:1.2rem;" id="special-quiz-title"></h2>
-          </div>
-          <button class="btn-secondary" id="btn-special-home">← الرئيسية</button>
-        </div>
-      </div>
-      <div id="special-quiz-body"></div>
-    </section>
-
-    <section id="page-manage" class="page">
-      <div class="card">
-        <div class="flex-between" style="margin-bottom:12px;">
-          <div>
-            <h2 style="margin:0; font-size:1.2rem;">⚙️ إدارة القواعد والأسئلة</h2>
-            <div class="muted">إضافة قواعد أو أسئلة جديدة لأي درس قائم أو جديد، تعديل أو حذف، وتصدير/استيراد JSON</div>
+            <span class="muted" id="lesson-breadcrumb"></span>
+            <h2 style="margin:4px 0 0;" id="lesson-page-title" dir="ltr"></h2>
           </div>
           <div class="flex-gap">
-            <button class="btn-secondary" id="btn-export-json">💾 تصدير JSON</button>
-            <label class="btn-primary" style="display:inline-flex; align-items:center; cursor:pointer;">
-              📥 استيراد JSON
-              <input type="file" accept=".json" id="input-import-json" style="display:none;" />
-            </label>
+            <button class="btn-green" id="btn-go-exam">📝 اختبار هذا الدرس (سؤال بلا جواب)</button>
+            <button class="btn-secondary" id="btn-back-lessons">← قائمة الدروس</button>
           </div>
         </div>
-
-        <div id="manage-notice" class="notice-banner"></div>
-
-        <div class="rule-card">
-          <h3 style="margin:0 0 10px; font-size:1rem; color:#93C5FD;">➕ إضافة قاعدة / قانون جديد</h3>
-          <div class="form-grid">
-            <div>
-              <label class="muted">المادة</label>
-              <select id="new-rule-subject">
-                <option value="Physique-Chimie">Physique-Chimie</option>
-                <option value="Mathématiques">Mathématiques</option>
-                <option value="SVT">SVT</option>
-              </select>
-            </div>
-            <div>
-              <label class="muted">اسم الدرس</label>
-              <input type="text" id="new-rule-chapter" placeholder="Nom du chapitre" />
-            </div>
-            <div>
-              <label class="muted">المجموعة الفرعية</label>
-              <input type="text" id="new-rule-group" placeholder="Groupe de règles" />
-            </div>
-          </div>
-          <div class="form-grid">
-            <div>
-              <label class="muted">عنوان القاعدة / متى تُستعمل</label>
-              <input type="text" id="new-rule-title" placeholder="Titre / Règle" />
-            </div>
-            <div>
-              <label class="muted">الصيغة الرياضية / القانون</label>
-              <input type="text" id="new-rule-formula" dir="ltr" placeholder="Formule" />
-            </div>
-          </div>
-          <div class="form-grid">
-            <div>
-              <label class="muted">الرموز</label>
-              <input type="text" id="new-rule-symbols" placeholder="Symboles" />
-            </div>
-            <div>
-              <label class="muted">الوحدات</label>
-              <input type="text" id="new-rule-units" dir="ltr" placeholder="Unités" />
-            </div>
-          </div>
-          <button class="btn-primary" id="btn-add-rule">حفظ القاعدة</button>
-        </div>
-
-        <div class="rule-card">
-          <h3 style="margin:0 0 10px; font-size:1rem; color:#6EE7B7;">➕ إضافة سؤال QCM (اختيار القاعدة المناسبة)</h3>
-          <div class="form-grid">
-            <div>
-              <label class="muted">المادة</label>
-              <select id="new-qcm-subject">
-                <option value="Physique-Chimie">Physique-Chimie</option>
-                <option value="Mathématiques">Mathématiques</option>
-                <option value="SVT">SVT</option>
-              </select>
-            </div>
-            <div>
-              <label class="muted">اسم الدرس</label>
-              <input type="text" id="new-qcm-chapter" placeholder="Nom du chapitre" />
-            </div>
-            <div>
-              <label class="muted">الاختيار الصحيح</label>
-              <select id="new-qcm-correct">
-                <option value="0">A</option>
-                <option value="1">B</option>
-                <option value="2">C</option>
-                <option value="3">D</option>
-              </select>
-            </div>
-          </div>
-          <div style="margin-bottom:8px;">
-            <label class="muted">نص السؤال (بالفرنسية)</label>
-            <input type="text" id="new-qcm-question" dir="ltr" placeholder="Question..." />
-          </div>
-          <div class="form-grid">
-            <div><label class="muted">A</label><input type="text" id="new-qcm-opt0" dir="ltr" /></div>
-            <div><label class="muted">B</label><input type="text" id="new-qcm-opt1" dir="ltr" /></div>
-            <div><label class="muted">C</label><input type="text" id="new-qcm-opt2" dir="ltr" /></div>
-            <div><label class="muted">D</label><input type="text" id="new-qcm-opt3" dir="ltr" /></div>
-          </div>
-          <div style="margin-bottom:10px;">
-            <label class="muted">نص القاعدة الصحيحة (بالفرنسية)</label>
-            <input type="text" id="new-qcm-rule" dir="ltr" placeholder="Règle correcte..." />
-          </div>
-          <button class="btn-green" id="btn-add-qcm">حفظ السؤال</button>
-        </div>
-
-        <h3 style="margin:14px 0 8px;">الأسئلة الحالية (تعديل / حذف)</h3>
-        <div id="manage-qcm-list"></div>
       </div>
+
+      <div id="lesson-content-area"></div>
+    </section>
+
+    <!-- الصفحة 4: الاختبار (السؤال بلا جواب + كتابة + رفع صورة من الدفتر) -->
+    <section id="page-exam" class="page">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <span class="muted">وضع الاختبار والتدريب الدقيق</span>
+            <h2 style="margin:4px 0 0;" id="exam-page-title" dir="ltr"></h2>
+          </div>
+          <button class="btn-secondary" id="btn-back-to-lesson">← الرجوع للدرس</button>
+        </div>
+      </div>
+
+      <div id="exam-question-area"></div>
     </section>
   </main>
 
   <script>
     // =====================================================================
-    // 👇 مكان الإضافة الأسبوعية (ألصق الأكواد التي أعطيك إياها هنا في الأسفل) 👇
+    // قاعدة بيانات الدروس الأساسية
     // =====================================================================
-    var WEEKLY_BAC_RULES = [
+    var LESSONS_DB = [
       {
-        id: 'Ln3',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'Fonction affine',
-        title: 'Ln3',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln3.jpg'
+        id: 'math_suites_arithmetiques',
+        subject: 'Mathématiques',
+        title: 'Les suites — 1. Suite Arithmétique (Nat : 2013)',
+        subtitle: 'معطيات كبيرة في الأعلى + 6 أسئلة منظمة بالقواعد والألوان',
+        blocks: [
+          {
+            type: 'donnees',
+            header: 'DONNÉES (المعطيات — تبقى ديما قدامك)',
+            lines: [
+              'U₁ = 0',
+              'Uₙ₊₁ = 25 / (10 - Uₙ)   (∀n ∈ ℕ*)',
+              'Vₙ = 5 / (5 - Uₙ)'
+            ]
+          },
+          {
+            type: 'question_item',
+            qNum: '1',
+            question: 'Montrer que : Vₙ₊₁ = (10 - Uₙ) / (5 - Uₙ)',
+            rule: '',
+            applyNote: 'On a : Vₙ = 5 / (5 - Uₙ)  ⇒  نبدّل n بـ (n + 1) ونعوّض Uₙ₊₁ بقيمتها ثم نوحّد المقامات.',
+            warnNote: 'رد البال: عند توحيد المقام 5 - [25 / (10 - Uₙ)] = (50 - 5Uₙ - 25) / (10 - Uₙ) = (25 - 5Uₙ) / (10 - Uₙ) ثم نعمل بـ 5 ونختزل.',
+            steps: [
+              'Vₙ₊₁ = 5 / (5 - Uₙ₊₁)',
+              'Vₙ₊₁ = 5 / [ 5 - (25 / (10 - Uₙ)) ]',
+              'Vₙ₊₁ = 5 / [ (50 - 5Uₙ - 25) / (10 - Uₙ) ]',
+              'Vₙ₊₁ = 5 / [ (25 - 5Uₙ) / (10 - Uₙ) ]',
+              'Vₙ₊₁ = 5 × (10 - Uₙ) / [ 5(5 - Uₙ) ]'
+            ],
+            result: 'Vₙ₊₁ = (10 - Uₙ) / (5 - Uₙ)',
+            expectedRuleOrAnswer: 'V_{n+1} = (10 - U_n) / (5 - U_n)'
+          },
+          {
+            type: 'question_item',
+            qNum: '2',
+            question: 'Montrer que (Vₙ) est une suite arithmétique de raison 1 et de déterminer son premier terme.',
+            rule: 'Règle :   Vₙ₊₁ - Vₙ = r   (r = la raison)',
+            applyNote: 'خصك تحسب الفرق Vₙ₊₁ - Vₙ تلقاه عدد ثابت (1)، ومن بعد تحسب الحد الأول V₁ وتكتب جملة الاستنتاج كاملة.',
+            warnNote: 'انتبه: هنا ∀n ∈ ℕ* يعني الحد الأول هو V₁ (ماشي V₀) حيت N* كتبدا من 1 و N كتبدا من 0.',
+            steps: [
+              'Vₙ₊₁ - Vₙ = [ (10 - Uₙ) / (5 - Uₙ) ] - [ 5 / (5 - Uₙ) ]',
+              'Vₙ₊₁ - Vₙ = (10 - Uₙ - 5) / (5 - Uₙ) = (5 - Uₙ) / (5 - Uₙ) = 1',
+              'Premier terme (n = 1) :  V₁ = 5 / (5 - U₁) = 5 / (5 - 0) = 5 / 5 = 1'
+            ],
+            result: 'Donc (Vₙ) est une suite arithmétique de raison r = 1 et de premier terme V₁ = 1.',
+            expectedRuleOrAnswer: 'V_{n+1} - V_n = r'
+          },
+          {
+            type: 'question_item',
+            qNum: '3',
+            question: 'Exprimer (Vₙ) en fonction de n',
+            rule: 'Règle (Suite arithmétique) :   Vₙ = Vₚ + (n - p)r',
+            applyNote: 'puisque (Vₙ) est une suite arithmétique et ∀n ∈ ℕ* (يعني p = 1) :  Vₙ = V₁ + (n - 1)r',
+            warnNote: 'بالتعويض بـ V₁ = 1 و r = 1 كنلقاو : Vₙ = 1 + (n - 1)×1 = n',
+            steps: [
+              '∀n ∈ ℕ* :   Vₙ = V₁ + (n - 1)r',
+              'Vₙ = 1 + (n - 1)×1 = n'
+            ],
+            result: 'Vₙ = V₁ + (n - 1)r   (et Vₙ = n)',
+            expectedRuleOrAnswer: 'V_n = V_p + (n - p)r'
+          },
+          {
+            type: 'question_item',
+            qNum: '4',
+            question: 'Exprimer (Uₙ) en fonction de n',
+            rule: 'On part de :   Vₙ = 5 / (5 - Uₙ)',
+            applyNote: 'نطلعو (5 - Uₙ) الفوق ونهبطو Vₙ لتحت، ومن بعد نعزلو Uₙ بوحدها.',
+            warnNote: 'رد البال للإشارة ناقص:  -Uₙ = -5 + (5 / Vₙ)  ⇒  Uₙ = 5 - (5 / Vₙ)',
+            steps: [
+              'Vₙ = 5 / (5 - Uₙ)',
+              '5 - Uₙ = 5 / Vₙ',
+              '-Uₙ = -5 + (5 / Vₙ)'
+            ],
+            result: 'Uₙ = 5 - (5 / Vₙ)',
+            expectedRuleOrAnswer: 'U_n = 5 - 5/V_n'
+          },
+          {
+            type: 'question_item',
+            qNum: '5',
+            question: 'Calculer lim_{n → +∞} Uₙ',
+            rule: 'Règle de limite :   lim_{n → +∞} (5 / Vₙ) = 0   (عدد على ∞ = 0)',
+            applyNote: 'نعوّض Uₙ بالتعبير لي لقينا في السؤال 4 ونحسب النهاية.',
+            warnNote: '',
+            steps: [
+              'lim_{n → +∞} Uₙ = lim_{n → +∞} [ 5 - (5 / Vₙ) ]',
+              'Car lim_{n → +∞} (5 / Vₙ) = 0'
+            ],
+            result: 'lim_{n → +∞} Uₙ = 5',
+            expectedRuleOrAnswer: 'lim U_n = 5'
+          },
+          {
+            type: 'question_item',
+            qNum: '6',
+            question: 'Soit Wₙ = cos( √(Uₙ + 4) - 3 ). Calculer lim_{n → +∞} Wₙ',
+            rule: 'Règle :   cos(0) = 1',
+            applyNote: 'نعوّض نهاية Uₙ لي هي 5 داخل الجذر ونحسب خطوة بخطوة.',
+            warnNote: '',
+            steps: [
+              'lim_{n → +∞} Wₙ = cos( √(5 + 4) - 3 )',
+              '= cos( √9 - 3 )',
+              '= cos( 3 - 3 ) = cos(0)'
+            ],
+            result: 'lim_{n → +∞} Wₙ = 1',
+            expectedRuleOrAnswer: 'cos(0) = 1'
+          }
+        ]
       },
       {
-        id: 'Ln1',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'Fonction affine',
-        title: 'Ln1',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln1.jpg'
-      },
-      {
-        id: 'Ln2',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'Fonction affine',
-        title: 'Ln2',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln2.jpg'
-      },
-      {
-        id: 'Ln4',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'Fonction affine',
-        title: 'Ln4',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln4.jpg'
-      },
-      {
-        id: 'Ln5',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'Fonction affine',
-        title: 'Ln5',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln5.jpg'
-      },
-      {
-        id: 'Ln6',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        group: 'Fonction affine',
-        title: 'Ln6',
-        formula: '',
-        symbols: '',
-        units: '',
-        image: 'Ln6.jpg'
+        id: 'math_suites_numeriques',
+        subject: 'Mathématiques',
+        title: 'Les suites — 2. Les suites numériques (Ex 1 & Ex 2)',
+        subtitle: 'البرهان بالترجع (Récurrence) + الرتابة (Croissante) + التقارب (Convergente)',
+        blocks: [
+          {
+            type: 'section_header',
+            title: 'EXERCICE 1 (Ex 1)'
+          },
+          {
+            type: 'donnees',
+            header: 'DONNÉES — Ex 1',
+            lines: [
+              'Uₙ₊₁ = (1/2)Uₙ + 3',
+              'U₀ = 2'
+            ]
+          },
+          {
+            type: 'question_item',
+            qNum: 'Ex1 - 1',
+            question: 'Calculer U₁ et U₂',
+            rule: '',
+            applyNote: 'لـ U₁ كنعوضو بـ U₀، ولـ U₂ كنعوضو بـ U₁.',
+            warnNote: '',
+            steps: [
+              'U₁ = (1/2)U₀ + 3 = (1/2)×2 + 3 = 1 + 3 = 4',
+              'U₂ = (1/2)U₁ + 3 = (1/2)×4 + 3 = 2 + 3 = 5'
+            ],
+            result: 'U₁ = 4   et   U₂ = 5',
+            expectedRuleOrAnswer: 'U_1 = 4 et U_2 = 5'
+          },
+          {
+            type: 'question_item',
+            qNum: 'Ex1 - 2',
+            question: 'Montrer par récurrence : Uₙ < 6   (∀n ∈ ℕ)',
+            rule: 'Étapes de récurrence :  1) Vérification (n = 0)   2) Hypothèse (Supposons Uₙ < 6, montrons Uₙ₊₁ < 6)   3) Conclusion',
+            applyNote: 'صياغة ضرورية في الورقة:\n• Pour n = 0 : U₀ = 2 < 6. Donc la proposition est vraie pour n = 0.\n• Soit n ∈ ℕ : Supposons que Uₙ < 6, montrons que Uₙ₊₁ < 6.\n• D\'après le principe de récurrence : Uₙ < 6 (∀n ∈ ℕ).',
+            warnNote: 'طريقتك في الورقة: حسبتي الفرق Uₙ₊₁ - 6 = (1/2)Uₙ + 3 - 6 = (1/2)Uₙ - 3 = (Uₙ - 6) / 2 وبما أن Uₙ < 6 إذن Uₙ - 6 < 0 وبالتالي Uₙ₊₁ < 6.',
+            steps: [
+              '1) Pour n = 0 :  U₀ = 2 < 6  ⇒  Vraie pour n = 0.',
+              '2) Soit n ∈ ℕ : Supposons que Uₙ < 6, montrons que Uₙ₊₁ < 6.',
+              'Uₙ₊₁ - 6 = (1/2)Uₙ + 3 - 6 = (1/2)Uₙ - 3 = (Uₙ - 6) / 2',
+              'D\'après la supposition : Uₙ < 6  ⇒  Uₙ - 6 < 0  ⇒  (Uₙ - 6)/2 < 0  ⇒  Uₙ₊₁ - 6 < 0  ⇒  Uₙ₊₁ < 6'
+            ],
+            result: 'D\'après le principe de récurrence : Uₙ < 6 (∀n ∈ ℕ)',
+            expectedRuleOrAnswer: 'D\'après le principe de récurrence : U_n < 6'
+          },
+          {
+            type: 'section_header',
+            title: 'EXERCICE 2 (Ex 2)'
+          },
+          {
+            type: 'donnees',
+            header: 'DONNÉES — Ex 2',
+            lines: [
+              'U₀ = 13',
+              'Uₙ₊₁ = (1/2)Uₙ + 7'
+            ]
+          },
+          {
+            type: 'question_item',
+            qNum: 'Ex2 - 1',
+            question: 'Calculer U₁',
+            rule: '',
+            applyNote: 'U₁ = (1/2)U₀ + 7 = (1/2)×13 + 7',
+            warnNote: 'تصحيح الحساب في الورقة: (13 + 14) / 2 = 27 / 2 (في الورقة مكتوبة 26/2 سهواً عند الجمع).',
+            steps: [
+              'U₁ = (1/2) × 13 + 7',
+              'U₁ = (13 + 14) / 2'
+            ],
+            result: 'U₁ = 27 / 2',
+            expectedRuleOrAnswer: 'U_1 = 27/2'
+          },
+          {
+            type: 'question_item',
+            qNum: 'Ex2 - 2',
+            question: 'Montrer Uₙ < 14   (∀n ∈ ℕ)',
+            rule: 'Raisonnement par récurrence (التأطير من الافتراض)',
+            applyNote: 'ننطلق من افتراض الترجع Uₙ < 14، نضرب في (1/2) ثم نضيف 7 للطرفين.',
+            warnNote: '',
+            steps: [
+              'Pour n = 0 : U₀ = 13 < 14. Donc la proposition est vraie pour n = 0.',
+              'Soit n ∈ ℕ : Supposons que Uₙ < 14, montrons que Uₙ₊₁ < 14.',
+              'D\'après la supposition :   Uₙ < 14',
+              '⇒  (1/2)Uₙ < 14 × (1/2)',
+              '⇒  (1/2)Uₙ + 7 < 7 + 7',
+              '⇒  Uₙ₊₁ < 14'
+            ],
+            result: 'D\'après le principe de récurrence : Uₙ < 14 (∀n ∈ ℕ)',
+            expectedRuleOrAnswer: 'D\'après le principe de récurrence : U_n < 14'
+          },
+          {
+            type: 'question_item',
+            qNum: 'Ex2 - 3',
+            question: 'Montrer que (Uₙ) est croissante',
+            rule: 'Remarque (Règle de monotonie) :\n• Croissante : Uₙ₊₁ - Uₙ > 0\n• Décroissante : Uₙ₊₁ - Uₙ < 0\n• Constante : Uₙ₊₁ - Uₙ = 0',
+            applyNote: 'نحسب الفرق Uₙ₊₁ - Uₙ ونستعمل نتيجة السؤال 2 (Uₙ < 14) لتحديد الإشارة.',
+            warnNote: 'رد البال فاش كتضرب في ناقص (-1) كيتقلب الرمز:  Uₙ < 14  ⇒  -Uₙ > -14  ⇒  14 - Uₙ > 0',
+            steps: [
+              'Uₙ₊₁ - Uₙ = (1/2)Uₙ + 7 - Uₙ',
+              '= (Uₙ + 14 - 2Uₙ) / 2 = (14 - Uₙ) / 2 = (1/2)(14 - Uₙ)',
+              'On sait que Uₙ < 14  ⇒  -Uₙ > -14  ⇒  -Uₙ + 14 > 0  ⇒  (1/2)(14 - Uₙ) > 0'
+            ],
+            result: 'Alors (Uₙ) est croissante.',
+            expectedRuleOrAnswer: 'U_{n+1} - U_n > 0'
+          },
+          {
+            type: 'question_item',
+            qNum: 'Ex2 - 4',
+            question: 'Déduire (Uₙ) est convergente',
+            rule: 'Règle de convergence :   Toute suite croissante et majorée est convergente.',
+            applyNote: 'جملة ضرورية بالحرف في الفرض والوطني:\nPuisque (Uₙ) est croissante et majorée par 14, donc elle est convergente.',
+            warnNote: 'خصك تذكر الشرطين بجوج: croissante + majorée par 14.',
+            steps: [
+              '1) (Uₙ) est croissante (Question 3)',
+              '2) (Uₙ) est majorée par 14 car Uₙ < 14 (Question 2)'
+            ],
+            result: 'Puisque (Uₙ) est croissante et majorée par 14, donc elle est convergente.',
+            expectedRuleOrAnswer: 'Puisque (U_n) est croissante et majorée par 14, donc elle est convergente.'
+          }
+        ]
       }
     ];
 
-    var WEEKLY_BAC_QCM = [
-      {
-        id: 'qcm_Ln3',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        question: 'Ln3 — Quelle règle permet de déterminer λ à partir de la pente k de la courbe Ln(N) = kt + b ?',
-        options: [
-          'λ = k',
-          '-λ = k',
-          'λ = Ln(2) / k',
-          'Ln(N₀) = k'
-        ],
-        correctIndex: 1,
-        ruleText: '-λ = k'
-      },
-      {
-        id: 'qcm_Ln1',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        question: 'Ln1 — Quelle est la loi de décroissance radioactive encadrée en bleu ?',
-        options: [
-          'N(t) = N₀ e^{-λt}',
-          'Ln(N) = kt + b',
-          't_{1/2} = Ln(2) / λ',
-          'Ln(N₀) = 37,94'
-        ],
-        correctIndex: 0,
-        ruleText: 'N(t) = N₀ e^{-λt}'
-      },
-      {
-        id: 'qcm_Ln2',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        question: 'Ln2 — Quelle est l\'équation de la fonction affine encadrée en orange ?',
-        options: [
-          'N(t) = N₀ e^{-λt}',
-          'Ln(N) = kt + b',
-          't_{1/2} = Ln(2) / λ',
-          'N₀ = e^{37,94}'
-        ],
-        correctIndex: 1,
-        ruleText: 'Ln(N) = kt + b'
-      },
-      {
-        id: 'qcm_Ln4',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        question: 'Ln4 — Quel est le calcul de la pente k indiqué dans la question 2# ?',
-        options: [
-          'k = (35,64 - 37,94) / (12 - 0)',
-          'k = (12 - 0) / (35,64 - 37,94)',
-          't_{1/2} = Ln(2) / λ',
-          'Ln(N₀) = 37,94'
-        ],
-        correctIndex: 0,
-        ruleText: 'k = (35,64 - 37,94) / (12 - 0) = -0,1916 h^{-1}'
-      },
-      {
-        id: 'qcm_Ln5',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        question: 'Ln5 — Quelle règle permet de déduire la demi-vie t_{1/2} à partir de λ ?',
-        options: [
-          't_{1/2} = λ / Ln(2)',
-          't_{1/2} = Ln(2) / λ',
-          'Ln(N) = kt + b',
-          '-λ = k'
-        ],
-        correctIndex: 1,
-        ruleText: 't_{1/2} = Ln(2) / λ'
-      },
-      {
-        id: 'qcm_Ln6',
-        subject: 'Physique-Chimie',
-        chapter: 'Décroissance radioactive — Fonction affine',
-        question: 'Ln6 — Quelle relation graphique est écrite au-dessus du cadre violet pour déterminer N₀ ?',
-        options: [
-          'Ln(N₀) = 37,94',
-          '-λ = k',
-          't_{1/2} = Ln(2) / λ',
-          'Ln(N) = kt + b'
-        ],
-        correctIndex: 0,
-        ruleText: 'Ln(N₀) = 37,94'
-      }
+    // =====================================================================
+    // === هنا ضيف الدرس الجديد ===
+    // فاش نصيفط لك كود ديال أي درس جديد مستقبلاً، دير ليه نسخ (Paste) تحت هاد السطر مباشرة:
+    // =====================================================================
+    var EXTRA_LESSONS = [
+      // ألصق الدروس الجديدة هنا
     ];
     // =====================================================================
-    // 👆 نهاية مكان الإضافة الأسبوعية 👆
-    // =====================================================================
 
-    var BASE_BAC_RULES = [];
-    var BASE_BAC_QCM = [];
-    var BAC_STORAGE_KEY = 'bac_rules_site_v1';
+    var ALL_LESSONS = LESSONS_DB.concat(EXTRA_LESSONS);
+    var currentSubject = 'Mathématiques';
+    var currentLesson = null;
+    var examQuestions = [];
+    var examIndex = 0;
 
-    var userState = {
-      customRules: [],
-      customQcm: [],
-      deletedIds: [],
-      mistakesIds: [],
-      hardIds: []
-    };
-
-    var currentSubject = 'Physique-Chimie';
-    var currentChapter = '';
-    var chapterMode = 'rules';
-    var quizQueue = [];
-    var quizIndex = 0;
-    var quizScore = { correct: 0, wrong: 0 };
-    var answeredCurrent = false;
-    var specialQuizScope = 'home';
-    var activeQuizContainerId = 'ch-quiz-container';
-    var activeQuizTitleLabel = '';
-    var pendingDeleteId = null;
-
-    function showManageNotice(msg) {
-      var el = document.getElementById('manage-notice');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-    }
-
-    function loadBacState() {
-      try {
-        if (!window.localStorage) return;
-        var raw = window.localStorage.getItem(BAC_STORAGE_KEY);
-        if (raw) {
-          var p = JSON.parse(raw);
-          userState = {
-            customRules: Array.isArray(p.customRules) ? p.customRules : [],
-            customQcm: Array.isArray(p.customQcm) ? p.customQcm : [],
-            deletedIds: Array.isArray(p.deletedIds) ? p.deletedIds : [],
-            mistakesIds: Array.isArray(p.mistakesIds) ? p.mistakesIds : [],
-            hardIds: Array.isArray(p.hardIds) ? p.hardIds : []
-          };
-        }
-      } catch (e) {}
-    }
-
-    function saveBacState() {
-      try {
-        if (window.localStorage) {
-          window.localStorage.setItem(BAC_STORAGE_KEY, JSON.stringify(userState));
-        }
-      } catch (e) {}
-      updateHeaderBadges();
-    }
-
-    function getAllRules() {
-      var weekly = Array.isArray(window.WEEKLY_BAC_RULES) ? window.WEEKLY_BAC_RULES : [];
-      var merged = BASE_BAC_RULES.concat(weekly, userState.customRules);
-      var map = {};
-      var res = [];
-      for (var i = 0; i < merged.length; i++) {
-        var item = merged[i];
-        if (item && item.id && userState.deletedIds.indexOf(item.id) === -1) {
-          if (!map[item.id]) {
-            res.push(item);
-          } else {
-            for (var k = 0; k < res.length; k++) {
-              if (res[k].id === item.id) res[k] = item;
-            }
-          }
-          map[item.id] = true;
-        }
-      }
-      return res;
-    }
-
-    function getAllQcm() {
-      var weekly = Array.isArray(window.WEEKLY_BAC_QCM) ? window.WEEKLY_BAC_QCM : [];
-      var merged = BASE_BAC_QCM.concat(weekly, userState.customQcm);
-      var map = {};
-      var res = [];
-      for (var i = 0; i < merged.length; i++) {
-        var item = merged[i];
-        if (item && item.id && userState.deletedIds.indexOf(item.id) === -1) {
-          if (!map[item.id]) {
-            res.push(item);
-          } else {
-            for (var k = 0; k < res.length; k++) {
-              if (res[k].id === item.id) res[k] = item;
-            }
-          }
-          map[item.id] = true;
-        }
-      }
-      return res;
-    }
-
-    function getChaptersForSubject(subject) {
-      var rules = getAllRules().filter(function (r) { return r.subject === subject; });
-      var qcms = getAllQcm().filter(function (q) { return q.subject === subject; });
-      var list = [];
-      rules.forEach(function (r) { if (list.indexOf(r.chapter) === -1) list.push(r.chapter); });
-      qcms.forEach(function (q) { if (list.indexOf(q.chapter) === -1) list.push(q.chapter); });
-      return list;
-    }
-
-    function updateHeaderBadges() {
-      document.getElementById('count-mistakes').textContent = userState.mistakesIds.length;
-      document.getElementById('count-hard').textContent = userState.hardIds.length;
-
-      ['Physique-Chimie', 'Mathématiques', 'SVT'].forEach(function (subj) {
-        var chCount = getChaptersForSubject(subj).length;
-        var rCount = getAllRules().filter(function (r) { return r.subject === subj; }).length;
-        var qCount = getAllQcm().filter(function (q) { return q.subject === subj; }).length;
-        var el = document.getElementById('meta-' + subj);
-        if (el) el.textContent = chCount + ' دروس • ' + rCount + ' قاعدة • ' + qCount + ' سؤال QCM';
-      });
-    }
-
-    function showSection(id) {
+    function showPage(id) {
       var pages = document.querySelectorAll('.page');
       for (var i = 0; i < pages.length; i++) {
         pages[i].classList.remove('active');
       }
       document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
     }
 
-    function setActiveNav(key) {
-      var btns = document.querySelectorAll('.nav-btn[data-nav]');
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.toggle('active', btns[i].getAttribute('data-nav') === key);
-      }
+    function updateSubjectCounts() {
+      var subjects = ['Mathématiques', 'Physique-Chimie', 'SVT', 'Philosophie', 'Anglais'];
+      subjects.forEach(function (subj) {
+        var count = ALL_LESSONS.filter(function (l) { return l.subject === subj; }).length;
+        var el = document.getElementById('count-' + subj);
+        if (el) {
+          el.textContent = count > 0 ? (count + ' دروس مسجلة') : 'لا توجد دروس مسجلة بعد';
+        }
+      });
     }
 
-    function goHome() {
-      updateHeaderBadges();
-      setActiveNav('home');
-      showSection('page-home');
-    }
+    function openSubject(subj) {
+      currentSubject = subj;
+      document.getElementById('subject-page-title').textContent = 'دروس مادة : ' + subj;
+      var list = ALL_LESSONS.filter(function (l) { return l.subject === subj; });
+      var box = document.getElementById('subject-lessons-list');
 
-    function openSubject(subject) {
-      currentSubject = subject;
-      document.getElementById('chapters-subject-badge').textContent = subject;
-      document.getElementById('chapters-subject-title').textContent = 'قائمة الدروس — ' + subject;
-
-      var chapters = getChaptersForSubject(subject);
-      var listEl = document.getElementById('chapters-list');
-
-      if (!chapters.length) {
-        listEl.innerHTML = '<div class="muted">لا توجد دروس مضافة في هذه المادة بعد.</div>';
+      if (!list.length) {
+        box.innerHTML = '<div class="muted">لا توجد دروس مسجلة في هذه المادة حالياً. صيفط ليا التصويرة ديال الدرس باش نعطيك الكود ديالو وتضيفو هنا.</div>';
       } else {
-        listEl.innerHTML = chapters.map(function (ch) {
-          var rNum = getAllRules().filter(function (r) { return r.subject === subject && r.chapter === ch; }).length;
-          var qNum = getAllQcm().filter(function (q) { return q.subject === subject && q.chapter === ch; }).length;
-          return '<div class="chapter-item">' +
-            '<div><strong style="font-size:1.03rem;" dir="ltr">' + escapeHtml(ch) + '</strong>' +
-            '<div class="muted" style="margin-top:3px;">' + rNum + ' قواعد • ' + qNum + ' QCM</div></div>' +
+        box.innerHTML = list.map(function (lesson) {
+          return '<div class="lesson-item">' +
+            '<div>' +
+            '<div style="font-size:1.1rem; font-weight:900; color:#F8FAFC;" dir="ltr">' + escapeHtml(lesson.title) + '</div>' +
+            '<div class="muted" style="margin-top:4px;">' + escapeHtml(lesson.subtitle || '') + '</div>' +
+            '</div>' +
             '<div class="flex-gap">' +
-            '<button class="btn-primary open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="rules">Règles</button>' +
-            '<button class="btn-green open-ch-btn" data-chapter="' + escapeAttr(ch) + '" data-mode="quiz">QCM</button>' +
+            '<button class="btn-primary open-lesson-btn" data-id="' + escapeAttr(lesson.id) + '">📖 مراجعة الدرس</button>' +
+            '<button class="btn-green start-exam-btn" data-id="' + escapeAttr(lesson.id) + '">📝 اختبار</button>' +
             '</div></div>';
         }).join('');
 
-        var chBtns = listEl.querySelectorAll('.open-ch-btn');
-        for (var i = 0; i < chBtns.length; i++) {
-          chBtns[i].addEventListener('click', function () {
-            openChapter(currentSubject, this.getAttribute('data-chapter'), this.getAttribute('data-mode'));
+        var openBtns = box.querySelectorAll('.open-lesson-btn');
+        for (var i = 0; i < openBtns.length; i++) {
+          openBtns[i].addEventListener('click', function () {
+            openLesson(this.getAttribute('data-id'));
+          });
+        }
+
+        var examBtns = box.querySelectorAll('.start-exam-btn');
+        for (var j = 0; j < examBtns.length; j++) {
+          examBtns[j].addEventListener('click', function () {
+            startLessonExam(this.getAttribute('data-id'));
           });
         }
       }
 
-      showSection('page-chapters');
+      showPage('page-subject');
     }
 
-    function openChapter(subject, chapter, mode) {
-      currentSubject = subject;
-      currentChapter = chapter;
-      document.getElementById('ch-breadcrumb').textContent = subject + ' / ' + chapter;
-      document.getElementById('ch-title').textContent = chapter;
-      showSection('page-chapter');
-      setChapterMode(mode || 'rules');
+    function openLesson(lessonId) {
+      var lesson = ALL_LESSONS.find(function (l) { return l.id === lessonId; });
+      if (!lesson) return;
+      currentLesson = lesson;
+      document.getElementById('lesson-breadcrumb').textContent = lesson.subject;
+      document.getElementById('lesson-page-title').textContent = lesson.title;
+
+      var area = document.getElementById('lesson-content-area');
+      area.innerHTML = lesson.blocks.map(function (b) {
+        if (b.type === 'section_header') {
+          return '<div class="section-divider" dir="ltr">' + escapeHtml(b.title) + '</div>';
+        }
+
+        if (b.type === 'donnees') {
+          return '<div class="donnees-box">' +
+            '<div class="donnees-title">' + escapeHtml(b.header || 'DONNÉES') + '</div>' +
+            b.lines.map(function (ln) {
+              return '<div class="donnees-line" dir="ltr">' + escapeHtml(ln) + '</div>';
+            }).join('') +
+            '</div>';
+        }
+
+        if (b.type === 'question_item') {
+          return '<div class="q-block">' +
+            '<div class="question-banner" dir="ltr">Question ' + escapeHtml(b.qNum) + ' :  ' + escapeHtml(b.question) + '</div>' +
+            (b.rule ? '<div class="rule-highlight" dir="ltr">' + escapeHtml(b.rule).replace(/\n/g, '<br>') + '</div>' : '') +
+            (b.applyNote ? '<div class="apply-underline">' + escapeHtml(b.applyNote).replace(/\n/g, '<br>') + '</div>' : '') +
+            (b.warnNote ? '<div class="warn-underline">' + escapeHtml(b.warnNote).replace(/\n/g, '<br>') + '</div>' : '') +
+            (b.steps && b.steps.length ? '<div class="steps-list" dir="ltr">' + b.steps.map(function (st) {
+              return '<div class="step-line">' + escapeHtml(st) + '</div>';
+            }).join('') + '</div>' : '') +
+            (b.result ? '<div class="result-box" dir="ltr">Résultat :  ' + escapeHtml(b.result) + '</div>' : '') +
+            '</div>';
+        }
+        return '';
+      }).join('');
+
+      showPage('page-lesson');
     }
 
-    function setChapterMode(mode) {
-      chapterMode = mode;
-      document.getElementById('btn-mode-rules').classList.toggle('active', mode === 'rules');
-      document.getElementById('btn-mode-quiz').classList.toggle('active', mode === 'quiz');
-
-      var rulesBox = document.getElementById('ch-rules-container');
-      var quizBox = document.getElementById('ch-quiz-container');
-
-      if (mode === 'rules') {
-        rulesBox.style.display = 'block';
-        quizBox.style.display = 'none';
-        renderChapterRules();
-      } else {
-        rulesBox.style.display = 'none';
-        quizBox.style.display = 'block';
-        var items = getAllQcm().filter(function (q) { return q.subject === currentSubject && q.chapter === currentChapter; });
-        initQuizSession(items, 'QCM : ' + currentChapter, 'ch-quiz-container', 'chapter');
-      }
+    function startLessonExam(lessonId) {
+      var lesson = ALL_LESSONS.find(function (l) { return l.id === lessonId; });
+      if (!lesson) return;
+      currentLesson = lesson;
+      document.getElementById('exam-page-title').textContent = lesson.title;
+      examQuestions = lesson.blocks.filter(function (b) { return b.type === 'question_item'; });
+      examIndex = 0;
+      renderExamQuestion();
+      showPage('page-exam');
     }
 
-    function renderChapterRules() {
-      var rules = getAllRules().filter(function (r) { return r.subject === currentSubject && r.chapter === currentChapter; });
-      var container = document.getElementById('ch-rules-container');
-
-      if (!rules.length) {
-        container.innerHTML = '<div class="card muted" dir="ltr">Aucune règle disponible.</div>';
+    function renderExamQuestion() {
+      var area = document.getElementById('exam-question-area');
+      if (!examQuestions.length) {
+        area.innerHTML = '<div class="card muted">لا توجد أسئلة اختبار في هذا الدرس بعد.</div>';
         return;
       }
 
-      var grouped = {};
-      var groupOrder = [];
-      rules.forEach(function (r) {
-        var g = r.group || 'Règles';
-        if (!grouped[g]) {
-          grouped[g] = [];
-          groupOrder.push(g);
-        }
-        grouped[g].push(r);
-      });
-
-      container.innerHTML = groupOrder.map(function (groupName) {
-        var list = grouped[groupName];
-        return '<div class="card">' +
-          '<div class="rule-group-title" style="margin-top:0;" dir="ltr">' + escapeHtml(groupName) + '</div>' +
-          list.map(function (rule) {
-            return '<div class="rule-card">' +
-              (rule.title ? '<div style="font-weight:800; font-size:0.98rem;" dir="ltr">' + escapeHtml(rule.title) + '</div>' : '') +
-              (rule.image ? '<div class="rule-image-box"><img src="' + escapeAttr(rule.image) + '" alt="' + escapeAttr(rule.title || '') + '" /></div>' : '') +
-              (rule.formula ? '<div class="formula-box" dir="ltr">' + escapeHtml(rule.formula) + '</div>' : '') +
-              (rule.symbols ? '<div class="muted" dir="ltr">' + escapeHtml(rule.symbols) + '</div>' : '') +
-              (rule.units ? '<div class="muted" style="margin-top:3px;" dir="ltr">' + escapeHtml(rule.units) + '</div>' : '') +
-              '</div>';
-          }).join('') +
+      if (examIndex >= examQuestions.length) {
+        area.innerHTML = '<div class="card" style="text-align:center;">' +
+          '<h3 style="margin:0 0 10px;">🎉 ساليتي جميع أسئلة هذا الدرس!</h3>' +
+          '<button class="btn-primary" id="btn-restart-exam">🔄 إعادة الاختبار من الأول</button>' +
           '</div>';
-      }).join('');
-    }
-
-    function shuffleArray(arr) {
-      var copy = arr.slice();
-      for (var i = copy.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var temp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = temp;
-      }
-      return copy;
-    }
-
-    function initQuizSession(sourceQuestions, titleLabel, targetContainerId, scopeType) {
-      specialQuizScope = scopeType;
-      activeQuizContainerId = targetContainerId;
-      activeQuizTitleLabel = titleLabel;
-      quizQueue = shuffleArray(sourceQuestions);
-      quizIndex = 0;
-      quizScore = { correct: 0, wrong: 0 };
-      answeredCurrent = false;
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      var container = document.getElementById(activeQuizContainerId);
-      if (!quizQueue.length) {
-        container.innerHTML = '<div class="card" style="text-align:center;" dir="ltr">' +
-          '<h3 style="margin:0 0 6px;">' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
-          '<p class="muted">Aucune question disponible.</p></div>';
-        return;
-      }
-
-      if (quizIndex >= quizQueue.length) {
-        container.innerHTML = '<div class="card" style="text-align:center;" dir="ltr">' +
-          '<h3 style="margin:0 0 8px;">' + escapeHtml(activeQuizTitleLabel) + '</h3>' +
-          '<div class="flex-gap" style="justify-content:center; margin:12px 0;">' +
-          '<span class="pill pill-green">Correct: ' + quizScore.correct + '</span>' +
-          '<span class="pill pill-red">Faux: ' + quizScore.wrong + '</span></div>' +
-          '<button class="btn-primary" id="btn-restart-quiz">Recommencer</button></div>';
-        document.getElementById('btn-restart-quiz').addEventListener('click', restartCurrentQuiz);
-        return;
-      }
-
-      var q = quizQueue[quizIndex];
-      var letters = ['A', 'B', 'C', 'D'];
-      var isHard = userState.hardIds.indexOf(q.id) !== -1;
-
-      container.innerHTML = '<div class="card">' +
-        '<div class="flex-between" style="margin-bottom:10px;">' +
-        '<span class="pill" dir="ltr">' + (quizIndex + 1) + ' / ' + quizQueue.length + ' • ' + escapeHtml(q.chapter) + '</span>' +
-        '<div class="flex-gap">' +
-        '<span class="pill pill-green">✔ ' + quizScore.correct + '</span>' +
-        '<span class="pill pill-red">✘ ' + quizScore.wrong + '</span>' +
-        '<button class="btn-secondary" id="btn-toggle-hard" style="padding:5px 10px; font-size:0.78rem;">' +
-        (isHard ? '⭐ Difficile' : '☆ Difficile') + '</button></div></div>' +
-        '<h3 style="margin:8px 0 14px; font-size:1.06rem;" dir="ltr">' + escapeHtml(q.question) + '</h3>' +
-        '<div id="qcm-options-list">' +
-        q.options.map(function (opt, idx) {
-          return '<button class="option-btn" data-opt-idx="' + idx + '" dir="ltr">' +
-            '<strong>' + letters[idx] + '.</strong><span>' + escapeHtml(opt) + '</span></button>';
-        }).join('') +
-        '</div><div id="qcm-feedback-area"></div></div>';
-
-      document.getElementById('btn-toggle-hard').addEventListener('click', function () {
-        toggleHardQuestion(q.id);
-      });
-
-      var optBtns = container.querySelectorAll('.option-btn');
-      for (var i = 0; i < optBtns.length; i++) {
-        optBtns[i].addEventListener('click', function () {
-          selectQuizAnswer(Number(this.getAttribute('data-opt-idx')));
+        document.getElementById('btn-restart-exam').addEventListener('click', function () {
+          examIndex = 0;
+          renderExamQuestion();
         });
-      }
-    }
-
-    function selectQuizAnswer(chosenIdx) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-
-      var q = quizQueue[quizIndex];
-      var isCorrect = chosenIdx === q.correctIndex;
-      var allBtns = document.querySelectorAll('#' + activeQuizContainerId + ' .option-btn');
-
-      for (var i = 0; i < allBtns.length; i++) {
-        allBtns[i].disabled = true;
-        var idx = Number(allBtns[i].getAttribute('data-opt-idx'));
-        if (idx === q.correctIndex) {
-          allBtns[i].classList.add('correct');
-        } else if (idx === chosenIdx && !isCorrect) {
-          allBtns[i].classList.add('wrong');
-        }
-      }
-
-      if (isCorrect) {
-        quizScore.correct++;
-        userState.mistakesIds = userState.mistakesIds.filter(function (id) { return id !== q.id; });
-      } else {
-        quizScore.wrong++;
-        if (userState.mistakesIds.indexOf(q.id) === -1) {
-          userState.mistakesIds.push(q.id);
-        }
-      }
-      saveBacState();
-
-      document.getElementById('qcm-feedback-area').innerHTML = '<div class="feedback-box" dir="ltr">' +
-        '<div style="font-weight:800; color:' + (isCorrect ? '#6EE7B7' : '#FCA5A5') + '; margin-bottom:6px;">' +
-        (isCorrect ? 'Correct' : 'Incorrect') +
-        '</div><div style="font-size:0.92rem; color:#FDE68A;"><strong>Règle :</strong> ' +
-        escapeHtml(q.ruleText || q.options[q.correctIndex]) +
-        '</div><div style="margin-top:12px;"><button class="btn-primary" id="btn-next-q">Suivant →</button></div></div>';
-
-      document.getElementById('btn-next-q').addEventListener('click', function () {
-        quizIndex++;
-        answeredCurrent = false;
-        renderQuizQuestion();
-      });
-    }
-
-    function restartCurrentQuiz() {
-      var pool = [];
-      if (specialQuizScope === 'chapter') {
-        pool = getAllQcm().filter(function (q) { return q.subject === currentSubject && q.chapter === currentChapter; });
-      } else if (specialQuizScope === 'subject-all') {
-        pool = getAllQcm().filter(function (q) { return q.subject === currentSubject; });
-      } else if (specialQuizScope === 'mistakes') {
-        pool = getAllQcm().filter(function (q) { return userState.mistakesIds.indexOf(q.id) !== -1; });
-      } else if (specialQuizScope === 'hard') {
-        pool = getAllQcm().filter(function (q) { return userState.hardIds.indexOf(q.id) !== -1; });
-      }
-      initQuizSession(pool, activeQuizTitleLabel, activeQuizContainerId, specialQuizScope);
-    }
-
-    function toggleHardQuestion(qId) {
-      if (userState.hardIds.indexOf(qId) !== -1) {
-        userState.hardIds = userState.hardIds.filter(function (id) { return id !== qId; });
-      } else {
-        userState.hardIds.push(qId);
-      }
-      saveBacState();
-      renderQuizQuestion();
-    }
-
-    function startSubjectAllQuiz() {
-      var pool = getAllQcm().filter(function (q) { return q.subject === currentSubject; });
-      document.getElementById('special-quiz-badge').textContent = currentSubject;
-      document.getElementById('special-quiz-title').textContent = 'QCM — ' + currentSubject;
-      setActiveNav('home');
-      showSection('page-special-quiz');
-      initQuizSession(pool, 'QCM — ' + currentSubject, 'special-quiz-body', 'subject-all');
-    }
-
-    function startSpecialQuiz(mode) {
-      if (mode === 'mistakes') {
-        var pool = getAllQcm().filter(function (q) { return userState.mistakesIds.indexOf(q.id) !== -1; });
-        document.getElementById('special-quiz-badge').textContent = 'Erreurs';
-        document.getElementById('special-quiz-title').textContent = 'Questions avec erreurs';
-        setActiveNav('review-mistakes');
-        showSection('page-special-quiz');
-        initQuizSession(pool, 'Questions avec erreurs', 'special-quiz-body', 'mistakes');
-      } else if (mode === 'hard') {
-        var poolH = getAllQcm().filter(function (q) { return userState.hardIds.indexOf(q.id) !== -1; });
-        document.getElementById('special-quiz-badge').textContent = 'Difficiles';
-        document.getElementById('special-quiz-title').textContent = 'Questions difficiles';
-        setActiveNav('review-hard');
-        showSection('page-special-quiz');
-        initQuizSession(poolH, 'Questions difficiles', 'special-quiz-body', 'hard');
-      }
-    }
-
-    function openManagePage() {
-      setActiveNav('manage');
-      showSection('page-manage');
-      renderManageQcmList();
-    }
-
-    function addRuleFromForm() {
-      var subject = document.getElementById('new-rule-subject').value;
-      var chapter = document.getElementById('new-rule-chapter').value.trim();
-      var group = document.getElementById('new-rule-group').value.trim() || 'Règles';
-      var title = document.getElementById('new-rule-title').value.trim();
-      var formula = document.getElementById('new-rule-formula').value.trim();
-      var symbols = document.getElementById('new-rule-symbols').value.trim();
-      var units = document.getElementById('new-rule-units').value.trim();
-
-      if (!chapter || (!formula && !title)) {
-        showManageNotice('يرجى إدخال اسم الدرس وعنوان القاعدة أو صيغتها.');
         return;
       }
 
-      userState.customRules.push({
-        id: 'rule_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        subject: subject,
-        chapter: chapter,
-        group: group,
-        title: title,
-        formula: formula,
-        symbols: symbols,
-        units: units
+      var q = examQuestions[examIndex];
+      area.innerHTML = '<div class="q-block">' +
+        '<div class="muted" style="margin-bottom:10px;">سؤال ' + (examIndex + 1) + ' من ' + examQuestions.length + ' (السؤال بلا جواب — اكتب القاعدة أو الجواب بالتدقيق)</div>' +
+        '<div class="question-banner" dir="ltr">Question ' + escapeHtml(q.qNum) + ' :  ' + escapeHtml(q.question) + '</div>' +
+        '<div style="margin-top:16px;">' +
+        '<label style="font-weight:800; color:#93C5FD;">✍️ اكتب الجواب أو القاعدة بالتدقيق هنا:</label>' +
+        '<textarea id="exam-text-answer" rows="3" dir="ltr" placeholder="اكتب القاعدة أو الجواب بالحرف..."></textarea>' +
+        '</div>' +
+        '<div style="margin-top:16px;">' +
+        '<label style="font-weight:800; color:#6EE7B7;">📷 أو صوّر حلك من الدفتر وارفع الصورة هنا:</label>' +
+        '<input type="file" id="exam-photo-input" accept="image/*" style="margin-top:8px; color:#CBD5E1;" />' +
+        '<div id="exam-photo-preview"></div>' +
+        '</div>' +
+        '<div class="flex-gap" style="margin-top:18px;">' +
+        '<button class="btn-green" id="btn-check-answer">✔ إظهار القاعدة والتصحيح للمقارنة</button>' +
+        '<button class="btn-secondary" id="btn-next-exam-q">السؤال التالي ←</button>' +
+        '</div>' +
+        '<div id="exam-correction-box" style="display:none; margin-top:20px;"></div>' +
+        '</div>';
+
+      document.getElementById('exam-photo-input').addEventListener('change', function (ev) {
+        var file = ev.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById('exam-photo-preview').innerHTML =
+            '<img class="preview-img" src="' + e.target.result + '" alt="حل الدفتر" />';
+        };
+        reader.readAsDataURL(file);
       });
-      saveBacState();
-      document.getElementById('new-rule-title').value = '';
-      document.getElementById('new-rule-formula').value = '';
-      document.getElementById('new-rule-symbols').value = '';
-      document.getElementById('new-rule-units').value = '';
-      showManageNotice('تمت إضافة القاعدة بنجاح.');
-    }
 
-    function addQcmFromForm() {
-      var subject = document.getElementById('new-qcm-subject').value;
-      var chapter = document.getElementById('new-qcm-chapter').value.trim();
-      var question = document.getElementById('new-qcm-question').value.trim();
-      var opts = [
-        document.getElementById('new-qcm-opt0').value.trim(),
-        document.getElementById('new-qcm-opt1').value.trim(),
-        document.getElementById('new-qcm-opt2').value.trim(),
-        document.getElementById('new-qcm-opt3').value.trim()
-      ];
-      var correctIndex = Number(document.getElementById('new-qcm-correct').value) || 0;
-      var ruleText = document.getElementById('new-qcm-rule').value.trim();
-
-      if (!chapter || !question || opts.some(function (o) { return !o; })) {
-        showManageNotice('يرجى إدخال الدرس والسؤال والاختيارات الأربعة.');
-        return;
-      }
-
-      userState.customQcm.push({
-        id: 'qcm_u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-        subject: subject,
-        chapter: chapter,
-        question: question,
-        options: opts,
-        correctIndex: correctIndex,
-        ruleText: ruleText
+      document.getElementById('btn-check-answer').addEventListener('click', function () {
+        var box = document.getElementById('exam-correction-box');
+        box.style.display = 'block';
+        box.innerHTML =
+          (q.rule ? '<div class="rule-highlight" dir="ltr">' + escapeHtml(q.rule).replace(/\n/g, '<br>') + '</div>' : '') +
+          (q.applyNote ? '<div class="apply-underline">' + escapeHtml(q.applyNote).replace(/\n/g, '<br>') + '</div>' : '') +
+          (q.result ? '<div class="result-box" dir="ltr">الجواب النموذجي :  ' + escapeHtml(q.result) + '</div>' : '');
       });
-      saveBacState();
-      document.getElementById('new-qcm-question').value = '';
-      ['0', '1', '2', '3'].forEach(function (i) { document.getElementById('new-qcm-opt' + i).value = ''; });
-      document.getElementById('new-qcm-rule').value = '';
-      renderManageQcmList();
-      showManageNotice('تمت إضافة السؤال بنجاح.');
-    }
 
-    function renderManageQcmList() {
-      var all = getAllQcm();
-      var box = document.getElementById('manage-qcm-list');
-      if (!all.length) {
-        box.innerHTML = '<div class="muted">لا توجد أسئلة حالياً.</div>';
-        return;
-      }
-
-      box.innerHTML = all.map(function (q) {
-        var isPendingDel = pendingDeleteId === q.id;
-        return '<div class="rule-card" data-q-id="' + escapeAttr(q.id) + '">' +
-          '<div class="flex-between"><div>' +
-          '<span class="pill" dir="ltr">' + escapeHtml(q.subject) + ' • ' + escapeHtml(q.chapter) + '</span>' +
-          '<div style="font-weight:700; margin-top:6px;" dir="ltr">' + escapeHtml(q.question) + '</div></div>' +
-          '<div class="flex-gap">' +
-          '<button class="btn-secondary edit-q-btn" style="padding:6px 10px; font-size:0.78rem;">تعديل</button>' +
-          '<button class="btn-red del-q-btn">' + (isPendingDel ? 'تأكيد الحذف' : 'حذف') + '</button></div></div>' +
-          '<div class="edit-q-panel" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid #243354;">' +
-          '<div style="margin-bottom:8px;"><label class="muted">Question</label>' +
-          '<input type="text" class="edit-q-input" dir="ltr" value="' + escapeAttr(q.question) + '" /></div>' +
-          '<div style="margin-bottom:8px;"><label class="muted">Règle</label>' +
-          '<input type="text" class="edit-rule-input" dir="ltr" value="' + escapeAttr(q.ruleText || '') + '" /></div>' +
-          '<div class="flex-gap">' +
-          '<button class="btn-primary save-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">حفظ التعديل</button>' +
-          '<button class="btn-secondary cancel-edit-q-btn" style="padding:6px 12px; font-size:0.8rem;">إلغاء</button>' +
-          '</div></div></div>';
-      }).join('');
-
-      var cards = box.querySelectorAll('.rule-card[data-q-id]');
-      for (var i = 0; i < cards.length; i++) {
-        (function (card) {
-          var qId = card.getAttribute('data-q-id');
-          var item = all.find(function (x) { return x.id === qId; });
-          var editPanel = card.querySelector('.edit-q-panel');
-
-          card.querySelector('.edit-q-btn').addEventListener('click', function () {
-            editPanel.style.display = editPanel.style.display === 'none' ? 'block' : 'none';
-          });
-
-          card.querySelector('.cancel-edit-q-btn').addEventListener('click', function () {
-            editPanel.style.display = 'none';
-          });
-
-          card.querySelector('.save-edit-q-btn').addEventListener('click', function () {
-            if (!item) return;
-            var newQ = card.querySelector('.edit-q-input').value.trim();
-            var newR = card.querySelector('.edit-rule-input').value.trim();
-            if (!newQ) {
-              showManageNotice('يرجى إدخال نص السؤال.');
-              return;
-            }
-            userState.customQcm = userState.customQcm.filter(function (x) { return x.id !== qId; });
-            userState.customQcm.push({
-              id: item.id,
-              subject: item.subject,
-              chapter: item.chapter,
-              question: newQ,
-              options: item.options,
-              correctIndex: item.correctIndex,
-              ruleText: newR
-            });
-            saveBacState();
-            renderManageQcmList();
-            showManageNotice('تم تحديث السؤال بنجاح.');
-          });
-
-          card.querySelector('.del-q-btn').addEventListener('click', function () {
-            if (pendingDeleteId !== qId) {
-              pendingDeleteId = qId;
-              renderManageQcmList();
-              return;
-            }
-            pendingDeleteId = null;
-            deleteItemById(qId);
-          });
-        })(cards[i]);
-      }
-    }
-
-    function deleteItemById(id) {
-      userState.customRules = userState.customRules.filter(function (x) { return x.id !== id; });
-      userState.customQcm = userState.customQcm.filter(function (x) { return x.id !== id; });
-      if (userState.deletedIds.indexOf(id) === -1) {
-        userState.deletedIds.push(id);
-      }
-      saveBacState();
-      renderManageQcmList();
-      showManageNotice('تم حذف العنصر.');
-    }
-
-    function exportBacJSON() {
-      var payload = { exportedAt: new Date().toISOString(), userState: userState };
-      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'bac-rules-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-      a.click();
-    }
-
-    function importBacJSON(ev) {
-      var file = ev.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          var parsed = JSON.parse(e.target.result);
-          var incoming = parsed.userState || parsed;
-          if (incoming) {
-            userState = {
-              customRules: Array.isArray(incoming.customRules) ? incoming.customRules : [],
-              customQcm: Array.isArray(incoming.customQcm) ? incoming.customQcm : [],
-              deletedIds: Array.isArray(incoming.deletedIds) ? incoming.deletedIds : [],
-              mistakesIds: Array.isArray(incoming.mistakesIds) ? incoming.mistakesIds : [],
-              hardIds: Array.isArray(incoming.hardIds) ? incoming.hardIds : []
-            };
-            saveBacState();
-            renderManageQcmList();
-            showManageNotice('تم استيراد البيانات بنجاح.');
-          }
-        } catch (err) {
-          showManageNotice('تعذر قراءة الملف.');
-        }
-      };
-      reader.readAsText(file);
-      ev.target.value = '';
+      document.getElementById('btn-next-exam-q').addEventListener('click', function () {
+        examIndex++;
+        renderExamQuestion();
+      });
     }
 
     function escapeHtml(str) {
@@ -1220,32 +866,21 @@
         .replace(/>/g, '&gt;');
     }
 
-    document.getElementById('brand-home-btn').addEventListener('click', goHome);
-    document.getElementById('nav-home-btn').addEventListener('click', goHome);
-    document.getElementById('nav-mistakes-btn').addEventListener('click', function () { startSpecialQuiz('mistakes'); });
-    document.getElementById('nav-hard-btn').addEventListener('click', function () { startSpecialQuiz('hard'); });
-    document.getElementById('nav-manage-btn').addEventListener('click', openManagePage);
+    document.getElementById('home-brand-btn').addEventListener('click', function () { showPage('page-home'); });
+    document.getElementById('home-nav-btn').addEventListener('click', function () { showPage('page-home'); });
+    document.getElementById('btn-back-subjects').addEventListener('click', function () { showPage('page-home'); });
+    document.getElementById('btn-back-lessons').addEventListener('click', function () { openSubject(currentSubject); });
+    document.getElementById('btn-go-exam').addEventListener('click', function () { if (currentLesson) startLessonExam(currentLesson.id); });
+    document.getElementById('btn-back-to-lesson').addEventListener('click', function () { if (currentLesson) openLesson(currentLesson.id); });
 
-    var subjCards = document.querySelectorAll('.subject-card[data-subject]');
-    for (var s = 0; s < subjCards.length; s++) {
-      subjCards[s].addEventListener('click', function () {
+    var cards = document.querySelectorAll('.subject-card[data-subject]');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].addEventListener('click', function () {
         openSubject(this.getAttribute('data-subject'));
       });
     }
 
-    document.getElementById('btn-subject-all-quiz').addEventListener('click', startSubjectAllQuiz);
-    document.getElementById('btn-back-home').addEventListener('click', goHome);
-    document.getElementById('btn-back-chapters').addEventListener('click', function () { openSubject(currentSubject); });
-    document.getElementById('btn-mode-rules').addEventListener('click', function () { setChapterMode('rules'); });
-    document.getElementById('btn-mode-quiz').addEventListener('click', function () { setChapterMode('quiz'); });
-    document.getElementById('btn-special-home').addEventListener('click', goHome);
-    document.getElementById('btn-export-json').addEventListener('click', exportBacJSON);
-    document.getElementById('input-import-json').addEventListener('change', importBacJSON);
-    document.getElementById('btn-add-rule').addEventListener('click', addRuleFromForm);
-    document.getElementById('btn-add-qcm').addEventListener('click', addQcmFromForm);
-
-    loadBacState();
-    updateHeaderBadges();
+    updateSubjectCounts();
   </script>
 </body>
 </html>
